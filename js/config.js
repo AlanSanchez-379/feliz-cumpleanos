@@ -75,13 +75,6 @@ window.BIRTHDAY_CONFIG = {
         { src: 'assets/img/recuerdo-14.jpeg', category: 'Mis fotos favoritas', desc: 'Celebrando tus 23 años', quote: 'Y apenas vamos por el principio de todas las fotos que nos faltan.' }
     ],
 
-    // Fragmentos estilo WhatsApp (edita aquí con frases reales de su chat si quieres)
-    chatSnippets: [
-        { from: 'me', text: '¿Vamos por un chocolatito a Mati Mati o armamos plan tranquilo hoy?', time: 'Recuerdo nuestro' },
-        { from: 'her', text: 'Contigo cualquier plan está bonito, hasta solo vernos un ratito.', time: 'Nuestras pláticas' },
-        { from: 'me', text: 'Gracias por hacer que mis días se sientan tan bonitos, mi niña hermosa.', time: 'Siempre' }
-    ],
-
     // 05 · Tu pequeño mundo (gustos de ella)
     cats: [
         { name: 'Michi Lila', color: '#DC95FF', msg: 'Miau oficial de cumpleaños: dice este gatito que hoy mereces doble dosis de apapachos y cero pendientes.' },

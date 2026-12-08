@@ -648,16 +648,6 @@
             });
         }
 
-        const chatsEl = document.getElementById('chatSnippets');
-        if (chatsEl) {
-            chatsEl.innerHTML = CFG.chatSnippets.map(c => `
-                <div class="chat-bubble ${c.from === 'me' ? 'from-me' : 'from-her'}">
-                    <p>${c.text}</p>
-                    <div class="chat-meta"><span>${c.from === 'me' ? 'Tu niño' : 'Corazón'}</span><span>${c.time}</span></div>
-                </div>
-            `).join('');
-        }
-
         renderFilmstrip();
         renderAlbumItem(false);
     }
