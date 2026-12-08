@@ -1,14 +1,15 @@
 /* =========================================================================
-   MOTOR INTERACTIVO DE LOS 5 ACTOS · FELIZ CUMPLEAÑOS, CORAZÓN (23 AÑOS)
+   UN UNIVERSO PARA TI, CORAZÓN · MOTOR INTERACTIVO DE 8 ESCENAS
    ========================================================================= */
 (function () {
     'use strict';
 
     const CFG = window.BIRTHDAY_CONFIG;
     const hasFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // ---------------------------------------------------------------------
-    // UTILIDADES: Toast y Confeti dorado/lila
+    // UTILIDADES: Toast y Destellos dorados / lila
     // ---------------------------------------------------------------------
     function showToast(msg) {
         const el = document.createElement('div');
@@ -18,17 +19,18 @@
         requestAnimationFrame(() => el.classList.add('show'));
         setTimeout(() => {
             el.classList.remove('show');
-            setTimeout(() => el.remove(), 380);
+            setTimeout(() => el.remove(), 360);
         }, 3200);
     }
 
-    function triggerGoldConfetti(originY = 0.72, count = 52) {
+    function burstSparks(originY = 0.65, count = 48) {
+        if (reducedMotion) return;
         const colors = ['#F5D08A', '#FFF8E7', '#DC95FF', '#FFBEFB', '#FFBE6B'];
         for (let i = 0; i < count; i++) {
             setTimeout(() => {
                 const p = document.createElement('div');
                 p.className = 'confetti-spark';
-                const size = Math.random() * 7 + 3.5;
+                const size = Math.random() * 6.5 + 3.5;
                 const color = colors[Math.floor(Math.random() * colors.length)];
                 const isDiamond = Math.random() > 0.45;
                 p.style.width = `${size}px`;
@@ -40,36 +42,35 @@
                 p.style.top = `${originY * 100}vh`;
                 document.body.appendChild(p);
 
-                const dx = (Math.random() - 0.5) * window.innerWidth * 0.95;
-                const dy = -Math.random() * window.innerHeight * 0.75 - 60;
+                const dx = (Math.random() - 0.5) * window.innerWidth * 0.92;
+                const dy = -Math.random() * window.innerHeight * 0.72 - 50;
                 const rot = Math.random() * 420;
                 p.animate([
                     { transform: 'translate(0,0) rotate(0deg) scale(0)', opacity: 1 },
                     { transform: `translate(${dx * 0.5}px, ${dy * 0.55}px) rotate(${rot}deg) scale(1)`, opacity: 1, offset: 0.45 },
-                    { transform: `translate(${dx}px, ${dy + 120}px) rotate(${rot * 1.8}deg) scale(0)`, opacity: 0 }
+                    { transform: `translate(${dx}px, ${dy + 110}px) rotate(${rot * 1.8}deg) scale(0)`, opacity: 0 }
                 ], {
-                    duration: Math.random() * 1400 + 1300,
+                    duration: Math.random() * 1300 + 1250,
                     easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
                     fill: 'forwards'
                 });
-                setTimeout(() => p.remove(), 2900);
+                setTimeout(() => p.remove(), 2700);
             }, i * 18);
         }
     }
-    window.triggerGoldConfetti = () => triggerGoldConfetti(0.75, 55);
 
     // ---------------------------------------------------------------------
-    // POLVO DE ESTRELLAS AMBIENTAL (ligero para iPhone)
+    // POLVO DORADO AMBIENTAL + PARALLAX SUTIL + CURSOR PC
     // ---------------------------------------------------------------------
     (function initStardust() {
         const layer = document.getElementById('stardustLayer');
-        if (!layer) return;
+        if (!layer || reducedMotion) return;
         const count = window.innerWidth < 768 ? 12 : 24;
         for (let i = 0; i < count; i++) {
             const m = document.createElement('span');
             m.className = 'mote';
-            const size = Math.random() * 4.5 + 2.5;
-            const isGold = Math.random() > 0.42;
+            const size = Math.random() * 4.2 + 2.2;
+            const isGold = Math.random() > 0.4;
             m.style.left = `${Math.random() * 100}vw`;
             m.style.width = `${size}px`;
             m.style.height = `${size}px`;
@@ -81,7 +82,21 @@
         }
     })();
 
-    // Cursor luminoso SOLO en PC con ratón (0 consumo en iPhone)
+    // Parallax sutil al hacer scroll
+    const ambientStage = document.getElementById('ambientStage');
+    if (ambientStage && !reducedMotion) {
+        let parallaxTicking = false;
+        window.addEventListener('scroll', () => {
+            if (parallaxTicking) return;
+            parallaxTicking = true;
+            requestAnimationFrame(() => {
+                const offset = Math.min(24, window.scrollY * 0.04);
+                ambientStage.style.transform = `translate3d(0, ${-offset}px, 0)`;
+                parallaxTicking = false;
+            });
+        }, { passive: true });
+    }
+
     if (hasFinePointer) {
         const dot = document.getElementById('cursorDot');
         const glow = document.getElementById('cursorGlow');
@@ -97,35 +112,47 @@
             }
             requestAnimationFrame(tickCursor);
         })();
-        const sel = 'a, button, input, [role="button"], .seal-card, canvas';
+        const sel = 'a, button, input, [role="button"], canvas';
         document.addEventListener('mouseover', e => { if (e.target.closest(sel)) dot?.classList.add('hover'); });
         document.addEventListener('mouseout', e => { if (e.target.closest(sel)) dot?.classList.remove('hover'); });
     }
 
     // ---------------------------------------------------------------------
-    // MOTOR DE NAVEGACIÓN ENTRE LOS 5 ACTOS
+    // MOTOR DE NAVEGACIÓN DE LAS 8 ESCENAS
     // ---------------------------------------------------------------------
-    let currentAct = 1;
-    const visitedActs = new Set([1]);
+    let currentScene = 1;
+    let universeUnlocked = false;
+    const visitedScenes = new Set([1]);
 
-    function goToAct(actNum) {
-        const n = Math.max(1, Math.min(5, Number(actNum)));
-        currentAct = n;
-        visitedActs.add(n);
-        document.body.dataset.act = String(n);
+    function goToScene(num) {
+        const n = Math.max(1, Math.min(8, Number(num)));
+        currentScene = n;
+        visitedScenes.add(n);
+        document.body.dataset.scene = String(n);
 
-        document.querySelectorAll('.act-scene').forEach(sec => {
-            sec.classList.toggle('active', Number(sec.dataset.actScene) === n);
+        if (n > 1 && !universeUnlocked) {
+            universeUnlocked = true;
+            document.body.classList.remove('intro-locked');
+            document.getElementById('storyHeader')?.setAttribute('aria-hidden', 'false');
+        }
+
+        document.querySelectorAll('.story-scene').forEach(sec => {
+            sec.classList.toggle('active', Number(sec.dataset.sceneId) === n);
         });
-        document.querySelectorAll('.act-step').forEach(btn => {
-            const idx = Number(btn.dataset.goAct);
-            btn.classList.toggle('active', idx === n);
-            btn.classList.toggle('visited', visitedActs.has(idx) && idx !== n);
+        document.querySelectorAll('.rail-pill').forEach(pill => {
+            const idx = Number(pill.dataset.goScene);
+            pill.classList.toggle('active', idx === n);
+            pill.classList.toggle('visited', visitedScenes.has(idx) && idx !== n);
+            if (idx === n) pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
         });
+
+        const fill = document.getElementById('storyProgressFill');
+        if (fill) fill.style.width = `${(n / 8) * 100}%`;
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
 
-        if (n === 3) {
+        if (n === 4) ensureAlbumReady();
+        if (n === 8) {
             setTimeout(() => {
                 resizeLanternCanvas();
                 startLanternLoop();
@@ -133,18 +160,15 @@
         } else {
             stopLanternLoop();
         }
-        if (n === 4) {
-            ensureAlbumRendered();
-        }
     }
-    window.goToAct = goToAct;
+    window.goToScene = goToScene;
 
-    document.querySelectorAll('.act-step').forEach(btn => {
-        btn.addEventListener('click', () => goToAct(btn.dataset.goAct));
+    document.querySelectorAll('.rail-pill').forEach(btn => {
+        btn.addEventListener('click', () => goToScene(btn.dataset.goScene));
     });
 
     // ---------------------------------------------------------------------
-    // SISTEMA DE MÚSICA CON FADE SUAVE + PLAYLIST DESPLEGABLE
+    // SISTEMA DE MÚSICA CON FADE SUAVE + PLAYLIST DESPLEGABLE (7 CANCIONES)
     // ---------------------------------------------------------------------
     const playerAudio = document.getElementById('playerAudio');
     const musicDock = document.getElementById('musicDock');
@@ -169,7 +193,7 @@
     const ICON_PLAY = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>`;
     const ICON_PAUSE = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`;
 
-    function fadeVolumeTo(targetVol, durationMs = 700) {
+    function fadeVolumeTo(targetVol, durationMs = 750) {
         if (fadeTimer) clearInterval(fadeTimer);
         const startVol = playerAudio.volume;
         const steps = 16;
@@ -178,10 +202,7 @@
             step++;
             const ratio = Math.min(1, step / steps);
             playerAudio.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * ratio));
-            if (step >= steps) {
-                clearInterval(fadeTimer);
-                fadeTimer = null;
-            }
+            if (step >= steps) { clearInterval(fadeTimer); fadeTimer = null; }
         }, Math.max(18, durationMs / steps));
     }
 
@@ -212,9 +233,7 @@
         const isPlaying = !playerAudio.paused && !playerAudio.ended;
         if (barPlayBtn) barPlayBtn.innerHTML = isPlaying ? ICON_PAUSE : ICON_PLAY;
         if (barTrackTitle) barTrackTitle.textContent = t.title;
-        if (barTrackSub) {
-            barTrackSub.textContent = isPlaying ? t.artist : (userPaused ? 'En pausa' : 'Toca para escuchar');
-        }
+        if (barTrackSub) barTrackSub.textContent = isPlaying ? t.artist : (userPaused ? 'En pausa' : 'Toca para escuchar');
         if (barEq) barEq.classList.toggle('playing', isPlaying);
         renderPlaylist();
     }
@@ -252,14 +271,8 @@
     }
 
     window.togglePlayPause = async function () {
-        if (playerAudio.paused) {
-            userPaused = false;
-            await playTrack(trackIdx, true);
-        } else {
-            userPaused = true;
-            playerAudio.pause();
-            updateMusicUI();
-        }
+        if (playerAudio.paused) { userPaused = false; await playTrack(trackIdx, true); }
+        else { userPaused = true; playerAudio.pause(); updateMusicUI(); }
     };
     window.nextTrack = async function () {
         userPaused = false;
@@ -294,9 +307,7 @@
         }
     });
 
-    playerAudio.addEventListener('ended', () => {
-        if (!userPaused) playTrack(trackIdx + 1, true);
-    });
+    playerAudio.addEventListener('ended', () => { if (!userPaused) playTrack(trackIdx + 1, true); });
     playerAudio.addEventListener('timeupdate', () => {
         if (!barProgressFill) return;
         const pct = playerAudio.duration ? (playerAudio.currentTime / playerAudio.duration) * 100 : 0;
@@ -306,17 +317,40 @@
     playerAudio.addEventListener('pause', updateMusicUI);
     renderPlaylist();
 
-    // Botón de canción especial de cumpleaños en Acto V
     window.playBirthdaySpecial = async function () {
         const specialIdx = PLAYLIST.findIndex(t => t.id === 'cumpleanos');
-        const loveIdx = PLAYLIST.findIndex(t => t.id === 'love');
-        const target = specialIdx >= 0 ? specialIdx : (loveIdx >= 0 ? loveIdx : 0);
+        const fallbackIdx = PLAYLIST.findIndex(t => t.id === 'arrullo');
+        const target = specialIdx >= 0 ? specialIdx : (fallbackIdx >= 0 ? fallbackIdx : 0);
         await playTrack(target, true);
         showToast(`Sonando: ${PLAYLIST[target].title}`);
     };
 
     // ---------------------------------------------------------------------
-    // ACTO I · VELAS INTERACTIVAS (MANTENER PRESIONADO + MICRÓFONO)
+    // 01 · LA INVITACIÓN (APERTURA DEL SOBRE + INICIO DE MÚSICA)
+    // ---------------------------------------------------------------------
+    let inviteOpening = false;
+    window.openInvitation = function () {
+        if (inviteOpening) return;
+        inviteOpening = true;
+        const env = document.getElementById('inviteEnvelope');
+        env?.classList.add('opening');
+        burstSparks(0.55, 55);
+        if (playerAudio.paused) playTrack(0, true);
+
+        setTimeout(() => {
+            universeUnlocked = true;
+            document.body.classList.remove('intro-locked');
+            document.getElementById('storyHeader')?.setAttribute('aria-hidden', 'false');
+            goToScene(2);
+            setTimeout(() => {
+                env?.classList.remove('opening');
+                inviteOpening = false;
+            }, 600);
+        }, 920);
+    };
+
+    // ---------------------------------------------------------------------
+    // 02 · HOY ES TU DÍA (VELAS 23 + CUENTA REGRESIVA / RELOJ DE VIDA)
     // ---------------------------------------------------------------------
     const cakeStage = document.getElementById('cakeStage');
     const holdBtn = document.getElementById('holdBlowBtn');
@@ -326,56 +360,51 @@
     const micBtnLabel = document.getElementById('micBtnLabel');
     const micStatus = document.getElementById('micStatus');
     const candleControls = document.getElementById('candleControls');
-    const wishGranted = document.getElementById('wishGranted');
-    const candlePrompt = document.getElementById('candlePrompt');
+    const candleWishReveal = document.getElementById('candleWishReveal');
 
-    let candlesExtinguished = false;
-    let holdProgress = 0;
-    let holdInterval = null;
+    let candlesOut = false;
+    let holdPct = 0;
+    let holdTimer = null;
     let micStream = null;
     let micRaf = null;
 
     function extinguishCandles() {
-        if (candlesExtinguished) return;
-        candlesExtinguished = true;
+        if (candlesOut) return;
+        candlesOut = true;
         stopHold();
         stopMic();
-
-        cakeStage.classList.remove('blowing');
-        cakeStage.classList.add('extinguished');
+        cakeStage?.classList.remove('blowing');
+        cakeStage?.classList.add('extinguished');
         document.body.classList.add('candles-out');
-
-        candleControls.hidden = true;
-        wishGranted.hidden = false;
-        candlePrompt.textContent = 'Felices 23 años, mi niña hermosa. Ojalá cada deseo que pediste se haga realidad.';
-
-        triggerGoldConfetti(0.45, 65);
+        if (candleControls) candleControls.hidden = true;
+        if (candleWishReveal) candleWishReveal.hidden = false;
+        burstSparks(0.42, 62);
         if (playerAudio.paused) playTrack(0, true);
     }
 
     function stopHold() {
-        if (holdInterval) { clearInterval(holdInterval); holdInterval = null; }
+        if (holdTimer) { clearInterval(holdTimer); holdTimer = null; }
         holdBtn?.classList.remove('pressing');
         cakeStage?.classList.remove('blowing');
-        if (!candlesExtinguished) {
-            holdProgress = 0;
+        if (!candlesOut) {
+            holdPct = 0;
             if (holdFill) holdFill.style.width = '0%';
-            if (holdLabel) holdLabel.textContent = 'Mantén presionado para soplar';
+            if (holdLabel) holdLabel.textContent = 'Mantén presionado o toca las velas';
         }
     }
 
     function startHold(e) {
-        if (candlesExtinguished) return;
+        if (candlesOut) return;
         e.preventDefault();
         holdBtn.classList.add('pressing');
         cakeStage.classList.add('blowing');
         holdLabel.textContent = 'Soplando las velas...';
-        if (holdInterval) clearInterval(holdInterval);
-        holdInterval = setInterval(() => {
-            holdProgress = Math.min(100, holdProgress + 4.5);
-            holdFill.style.width = `${holdProgress}%`;
-            if (holdProgress >= 100) extinguishCandles();
-        }, 45);
+        if (holdTimer) clearInterval(holdTimer);
+        holdTimer = setInterval(() => {
+            holdPct = Math.min(100, holdPct + 5.5);
+            holdFill.style.width = `${holdPct}%`;
+            if (holdPct >= 100) extinguishCandles();
+        }, 42);
     }
 
     if (holdBtn) {
@@ -384,20 +413,22 @@
         holdBtn.addEventListener('pointerleave', stopHold);
         holdBtn.addEventListener('pointercancel', stopHold);
     }
+    if (cakeStage) {
+        cakeStage.addEventListener('click', () => {
+            if (!candlesOut) extinguishCandles();
+        });
+    }
 
     function stopMic() {
         if (micRaf) { cancelAnimationFrame(micRaf); micRaf = null; }
-        if (micStream) {
-            micStream.getTracks().forEach(t => t.stop());
-            micStream = null;
-        }
+        if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
     }
 
     if (micBtn) {
         micBtn.addEventListener('click', async () => {
-            if (candlesExtinguished) return;
+            if (candlesOut) return;
             if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                micStatus.textContent = 'Tu navegador no permite micrófono aquí; mantén presionado el botón de arriba.';
+                micStatus.textContent = 'Toca directamente las velas del pastel para apagarlas.';
                 return;
             }
             try {
@@ -409,22 +440,20 @@
                 analyser.fftSize = 512;
                 src.connect(analyser);
                 const data = new Uint8Array(analyser.frequencyBinCount);
-
                 micBtnLabel.textContent = 'Escuchando... ¡sopla ahora!';
                 micStatus.textContent = 'Acerca tu celular y sopla suavemente sobre el micrófono.';
                 let blowFrames = 0;
 
                 const listen = () => {
-                    if (candlesExtinguished) { ctx.close().catch(() => {}); return; }
+                    if (candlesOut) { ctx.close().catch(() => {}); return; }
                     analyser.getByteFrequencyData(data);
                     let sum = 0;
                     for (let i = 0; i < 64; i++) sum += data[i];
-                    const avg = sum / 64;
-                    if (avg > 44) {
+                    if (sum / 64 > 44) {
                         blowFrames += 2;
                         cakeStage.classList.add('blowing');
-                        holdProgress = Math.min(100, blowFrames * 4.5);
-                        if (holdFill) holdFill.style.width = `${holdProgress}%`;
+                        holdPct = Math.min(100, blowFrames * 4.5);
+                        if (holdFill) holdFill.style.width = `${holdPct}%`;
                     } else {
                         blowFrames = Math.max(0, blowFrames - 0.6);
                         cakeStage.classList.remove('blowing');
@@ -438,15 +467,13 @@
                 };
                 listen();
             } catch {
-                micStatus.textContent = 'Sin permiso de micrófono: mantén presionado el botón de arriba para apagarlas.';
+                micStatus.textContent = 'Sin permiso de micrófono: toca directamente las velas para apagarlas.';
             }
         });
     }
 
-    // ---------------------------------------------------------------------
-    // ACTO II · RELOJ DE 23 AÑOS + 3 SELLOS DORADOS
-    // ---------------------------------------------------------------------
-    (function initAct2() {
+    // Reloj de vida + celebración automática del 8 de diciembre de 2026
+    (function initClock() {
         const birthMs = new Date(CFG.birthDateISO).getTime();
         const celebMs = new Date(CFG.celebrationDateISO).getTime();
         const elY = document.getElementById('clkYears');
@@ -455,265 +482,130 @@
         const elM = document.getElementById('clkMins');
         const elS = document.getElementById('clkSecs');
         const foot = document.getElementById('clockFootnote');
+        const label = document.getElementById('clockBannerLabel');
 
-        function updateClock() {
+        function tick() {
             const now = Date.now();
             const diffSec = Math.max(0, Math.floor((now - birthMs) / 1000));
             const totalDays = Math.floor(diffSec / 86400);
-            const hours = Math.floor((diffSec % 86400) / 3600);
-            const mins = Math.floor((diffSec % 3600) / 60);
-            const secs = diffSec % 60;
-
             if (elY) elY.textContent = String(CFG.age);
             if (elD) elD.textContent = totalDays.toLocaleString('es-MX');
-            if (elH) elH.textContent = String(hours).padStart(2, '0');
-            if (elM) elM.textContent = String(mins).padStart(2, '0');
-            if (elS) elS.textContent = String(secs).padStart(2, '0');
+            if (elH) elH.textContent = String(Math.floor((diffSec % 86400) / 3600)).padStart(2, '0');
+            if (elM) elM.textContent = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
+            if (elS) elS.textContent = String(diffSec % 60).padStart(2, '0');
 
-            if (foot) {
-                if (now < celebMs) {
-                    const rem = Math.floor((celebMs - now) / 1000);
-                    const rh = Math.floor(rem / 3600);
-                    const rm = Math.floor((rem % 3600) / 60);
-                    foot.textContent = `A solo ${rh} h ${rm} min de celebrar oficialmente tus 23 · 9 de diciembre de 2026`;
-                } else {
-                    foot.textContent = 'Hoy celebramos tus 23 años · 9 de diciembre de 2026';
-                }
+            if (now < celebMs) {
+                const rem = Math.floor((celebMs - now) / 1000);
+                const rh = Math.floor(rem / 3600);
+                const rm = Math.floor((rem % 3600) / 60);
+                const rs = rem % 60;
+                if (label) label.textContent = 'Cuenta regresiva para tus 23 · y tu tiempo iluminando el mundo';
+                if (foot) foot.textContent = `Faltan ${rh}h ${String(rm).padStart(2, '0')}m ${String(rs).padStart(2, '0')}s para tu 8 de diciembre`;
+            } else {
+                if (label) label.textContent = 'Hoy celebramos tus 23 años iluminando el mundo';
+                if (foot) foot.textContent = 'Feliz cumpleaños, Corazón · 8 de diciembre de 2026';
             }
         }
-        updateClock();
-        setInterval(updateClock, 1000);
-
-        const grid = document.getElementById('sealsGrid');
-        if (grid) {
-            grid.innerHTML = CFG.seals.map((s, i) => `
-                <button class="seal-card ${i === 0 ? 'opened' : ''}" type="button" data-seal="${i}">
-                    <span class="seal-num">${s.num}</span>
-                    <span class="seal-title">${s.title}</span>
-                    <span class="seal-body">${i === 0 ? s.body : 'Toca para revelar'}</span>
-                </button>
-            `).join('');
-            grid.querySelectorAll('.seal-card').forEach(card => {
-                card.addEventListener('click', () => {
-                    const idx = Number(card.dataset.seal);
-                    if (!card.classList.contains('opened')) {
-                        card.classList.add('opened');
-                        card.querySelector('.seal-body').textContent = CFG.seals[idx].body;
-                    }
-                });
-            });
-        }
+        tick();
+        setInterval(tick, 1000);
     })();
 
     // ---------------------------------------------------------------------
-    // ACTO III · CIELO DE LINTERNAS FLOTANTES (CANVAS + DESEOS PROPIOS)
+    // 03 · UN JARDÍN PARA TI (FLORES LUMINOSAS + PÉTALOS SECRETOS)
     // ---------------------------------------------------------------------
-    const lanternCanvas = document.getElementById('lanternCanvas');
-    const lCtx = lanternCanvas ? lanternCanvas.getContext('2d') : null;
-    const WISH_STORAGE_KEY = 'cumple23_user_wishes_v1';
+    const discoveredFlowers = new Set();
+    let activeFlowerIdx = -1;
 
-    let lanternRaf = null;
-    let lastLanternTs = 0;
-    let lanterns = [];
-    let skyStars = [];
-    let activeWishIdx = 0;
-    const seenWishes = new Set([0]);
-
-    function getUserWishes() {
-        try { return JSON.parse(localStorage.getItem(WISH_STORAGE_KEY) || '[]'); }
-        catch { return []; }
-    }
-    function renderSavedWishes() {
-        const box = document.getElementById('savedWishes');
-        if (!box) return;
-        const list = getUserWishes();
-        box.innerHTML = list.map(w => `<span class="saved-wish-chip">Tu deseo: ${escapeHtml(w)}</span>`).join('');
-    }
-    function escapeHtml(str) {
-        return str.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    }
-
-    function showWish(idx, fromTap = false) {
-        const total = CFG.wishes.length;
-        activeWishIdx = ((idx % total) + total) % total;
-        seenWishes.add(activeWishIdx);
-        const w = CFG.wishes[activeWishIdx];
-        document.getElementById('wishCardTag').textContent = w.tag;
-        document.getElementById('wishCardTitle').textContent = w.title;
-        document.getElementById('wishCardText').textContent = w.text;
-        document.getElementById('lanternCount').textContent = `${seenWishes.size} / ${total} deseos`;
-
-        if (fromTap) {
-            const card = document.getElementById('wishCard');
-            card.classList.remove('pop');
-            void card.offsetWidth;
-            card.classList.add('pop');
-        }
+    function buildFlowerSvg(isSecret, idx) {
+        const petalFill = isSecret ? '#F5D08A' : (idx % 2 === 0 ? '#DC95FF' : '#FFBEFB');
+        const centerFill = isSecret ? '#FFF8E7' : '#F5D08A';
+        return `
+            <svg class="flower-svg" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <circle cx="40" cy="40" r="28" fill="${petalFill}" fill-opacity="0.14"/>
+                <g fill="${petalFill}" fill-opacity="0.82">
+                    <ellipse cx="40" cy="21" rx="8" ry="14"/>
+                    <ellipse cx="40" cy="59" rx="8" ry="14"/>
+                    <ellipse cx="21" cy="40" rx="14" ry="8"/>
+                    <ellipse cx="59" cy="40" rx="14" ry="8"/>
+                    <ellipse cx="26.5" cy="26.5" rx="8" ry="13" transform="rotate(-45 26.5 26.5)" fill-opacity="0.62"/>
+                    <ellipse cx="53.5" cy="26.5" rx="8" ry="13" transform="rotate(45 53.5 26.5)" fill-opacity="0.62"/>
+                    <ellipse cx="26.5" cy="53.5" rx="8" ry="13" transform="rotate(45 26.5 53.5)" fill-opacity="0.62"/>
+                    <ellipse cx="53.5" cy="53.5" rx="8" ry="13" transform="rotate(-45 53.5 53.5)" fill-opacity="0.62"/>
+                </g>
+                <circle cx="40" cy="40" r="9" fill="${centerFill}"/>
+            </svg>
+        `;
     }
 
-    function spawnLantern(xNorm, yNorm, isPersonal = false) {
-        lanterns.push({
-            x: xNorm,
-            y: yNorm,
-            vx: (Math.random() - 0.5) * 0.0005,
-            vy: -(Math.random() * 0.0014 + 0.0009),
-            w: isPersonal ? 24 : (Math.random() * 7 + 15),
-            phase: Math.random() * Math.PI * 2,
-            personal: isPersonal
-        });
-        if (lanterns.length > 22) lanterns.shift();
-    }
+    (function initGarden() {
+        const meadow = document.getElementById('gardenMeadow');
+        if (!meadow) return;
+        meadow.innerHTML = CFG.garden.map((fl, i) => `
+            <button class="flower-btn ${fl.secret ? 'secret' : ''}" type="button" role="listitem" data-flower="${i}">
+                ${buildFlowerSvg(fl.secret, i)}
+                <span class="flower-label">${fl.label}</span>
+            </button>
+        `).join('');
 
-    function initLanternSky() {
-        skyStars = Array.from({ length: 58 }, () => ({
-            x: Math.random(),
-            y: Math.random() * 0.85,
-            r: Math.random() * 1.2 + 0.4,
-            p: Math.random() * Math.PI * 2
-        }));
-        lanterns = [];
-        for (let i = 0; i < 10; i++) {
-            spawnLantern(0.1 + Math.random() * 0.8, 0.15 + Math.random() * 0.78, false);
-        }
-        showWish(0, false);
-        renderSavedWishes();
-    }
+        meadow.querySelectorAll('.flower-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const i = Number(btn.dataset.flower);
+                activeFlowerIdx = i;
+                discoveredFlowers.add(i);
+                const fl = CFG.garden[i];
 
-    function resizeLanternCanvas() {
-        if (!lanternCanvas || !lCtx) return;
-        const rect = lanternCanvas.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        lanternCanvas.width = rect.width * dpr;
-        lanternCanvas.height = rect.height * dpr;
-        lCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function drawLanterns(now = 0) {
-        lanternRaf = null;
-        if (currentAct !== 3 || !lanternCanvas || !lCtx) return;
-
-        const minDelta = hasFinePointer ? 20 : 33;
-        if (now - lastLanternTs >= minDelta) {
-            lastLanternTs = now;
-            const w = lanternCanvas.clientWidth;
-            const h = lanternCanvas.clientHeight;
-            if (w && h) {
-                lCtx.clearRect(0, 0, w, h);
-
-                // Estrellas suaves
-                skyStars.forEach(s => {
-                    const a = 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(now * 0.002 + s.p));
-                    lCtx.fillStyle = `rgba(255, 248, 231, ${a})`;
-                    lCtx.beginPath();
-                    lCtx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
-                    lCtx.fill();
+                meadow.querySelectorAll('.flower-btn').forEach((b, idx) => {
+                    b.classList.toggle('active', idx === i);
+                    b.classList.toggle('discovered', discoveredFlowers.has(idx));
                 });
 
-                // Linternas flotantes
-                lanterns.forEach(ln => {
-                    ln.y += ln.vy;
-                    ln.x += ln.vx + Math.sin(now * 0.0012 + ln.phase) * 0.00035;
-                    if (ln.y < -0.14) {
-                        ln.y = 1.08;
-                        ln.x = 0.1 + Math.random() * 0.8;
-                    }
-                    const px = ln.x * w;
-                    const py = ln.y * h;
-                    const lw = ln.w;
-                    const lh = lw * 1.32;
+                document.getElementById('gardenCounter').textContent = `${discoveredFlowers.size} / ${CFG.garden.length} flores iluminadas`;
+                document.getElementById('flowerCardTag').textContent = fl.secret ? 'Mensaje secreto descubierto' : `Razón ${String(i + 1).padStart(2, '0')}`;
+                document.getElementById('flowerCardTitle').textContent = fl.title;
+                document.getElementById('flowerCardText').textContent = fl.text;
 
-                    // Halo cálido
-                    const glow = lCtx.createRadialGradient(px, py, 2, px, py, lw * 2.2);
-                    glow.addColorStop(0, ln.personal ? 'rgba(255, 244, 214, 0.72)' : 'rgba(255, 196, 107, 0.52)');
-                    glow.addColorStop(0.5, ln.personal ? 'rgba(220, 149, 255, 0.26)' : 'rgba(245, 158, 11, 0.16)');
-                    glow.addColorStop(1, 'rgba(245, 158, 11, 0)');
-                    lCtx.fillStyle = glow;
-                    lCtx.beginPath();
-                    lCtx.arc(px, py, lw * 2.2, 0, Math.PI * 2);
-                    lCtx.fill();
-
-                    // Cuerpo de la linterna
-                    const bodyGrad = lCtx.createLinearGradient(px, py - lh / 2, px, py + lh / 2);
-                    bodyGrad.addColorStop(0, ln.personal ? '#FFF8E7' : '#FDE68A');
-                    bodyGrad.addColorStop(0.6, ln.personal ? '#E9D5FF' : '#F59E0B');
-                    bodyGrad.addColorStop(1, '#FFFBEB');
-                    lCtx.fillStyle = bodyGrad;
-                    lCtx.beginPath();
-                    lCtx.roundRect(px - lw / 2, py - lh / 2, lw, lh, lw * 0.32);
-                    lCtx.fill();
-
-                    // Flama interior en la base
-                    lCtx.fillStyle = '#FFFFFF';
-                    lCtx.beginPath();
-                    lCtx.arc(px, py + lh * 0.34, lw * 0.14, 0, Math.PI * 2);
-                    lCtx.fill();
-                });
-            }
-        }
-        lanternRaf = requestAnimationFrame(drawLanterns);
-    }
-
-    function startLanternLoop() {
-        if (!lanternRaf && currentAct === 3) lanternRaf = requestAnimationFrame(drawLanterns);
-    }
-    function stopLanternLoop() {
-        if (lanternRaf) { cancelAnimationFrame(lanternRaf); lanternRaf = null; }
-    }
-
-    if (lanternCanvas) {
-        initLanternSky();
-        window.addEventListener('resize', () => { if (currentAct === 3) resizeLanternCanvas(); });
-        lanternCanvas.addEventListener('click', e => {
-            const rect = lanternCanvas.getBoundingClientRect();
-            const nx = (e.clientX - rect.left) / rect.width;
-            const ny = (e.clientY - rect.top) / rect.height;
-            spawnLantern(nx, ny, false);
-            showWish(activeWishIdx + 1, true);
+                const card = document.getElementById('flowerCard');
+                card.classList.remove('pop');
+                void card.offsetWidth;
+                card.classList.add('pop');
+                if (fl.secret) burstSparks(0.55, 28);
+            });
         });
-    }
-
-    window.releasePersonalWish = function (e) {
-        e.preventDefault();
-        const input = document.getElementById('userWishInput');
-        const val = (input?.value || '').trim();
-        if (!val) {
-            showToast('Escribe tu deseo antes de soltarlo al cielo.');
-            return;
-        }
-        const list = getUserWishes();
-        list.unshift(val);
-        try { localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify(list.slice(0, 6))); } catch {}
-        input.value = '';
-        spawnLantern(0.5, 0.88, true);
-        renderSavedWishes();
-        triggerGoldConfetti(0.5, 28);
-        showToast('Tu deseo subió en una linterna luminosa.');
-    };
+    })();
 
     // ---------------------------------------------------------------------
-    // ACTO IV · ÁLBUM SCRAPBOOK + FILMSTRIP + LIGHTBOX
+    // 04 · NUESTRO UNIVERSO (ÁLBUM POR CATEGORÍAS + WHATSAPP + LIGHTBOX)
     // ---------------------------------------------------------------------
+    let currentCategory = 'Todas';
+    let filteredAlbum = [...CFG.album];
     let albumIdx = 0;
     let albumReady = false;
     let albumTouchX = 0;
 
-    function renderAlbumItem(animate = true) {
-        const list = CFG.album;
-        const item = list[albumIdx];
-        if (!item) return;
-        const frame = document.getElementById('scrapbookFrame');
-        const img = document.getElementById('scrapbookImg');
-        const tag = document.getElementById('scrapbookTag');
-        const cap = document.getElementById('scrapbookCaption');
-        const cnt = document.getElementById('scrapbookCounter');
+    function getFilteredAlbum() {
+        return currentCategory === 'Todas'
+            ? CFG.album
+            : CFG.album.filter(item => item.category === currentCategory);
+    }
 
+    function renderAlbumItem(animate = true) {
+        filteredAlbum = getFilteredAlbum();
+        if (!filteredAlbum.length) return;
+        albumIdx = ((albumIdx % filteredAlbum.length) + filteredAlbum.length) % filteredAlbum.length;
+        const item = filteredAlbum[albumIdx];
+
+        const frame = document.getElementById('scrapbookFrame');
         if (animate && frame) frame.classList.add('animating');
+
         setTimeout(() => {
-            if (img) { img.src = encodeURI(item.src); img.alt = item.caption; }
-            if (tag) tag.textContent = item.tag;
-            if (cap) cap.textContent = item.caption;
-            if (cnt) cnt.textContent = `${String(albumIdx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
+            document.getElementById('scrapbookImg').src = encodeURI(item.src);
+            document.getElementById('scrapbookImg').alt = item.desc;
+            document.getElementById('scrapbookCat').textContent = item.category;
+            document.getElementById('scrapbookDate').textContent = item.date;
+            document.getElementById('scrapbookDesc').textContent = item.desc;
+            document.getElementById('scrapbookQuote').textContent = `«${item.quote}»`;
+            document.getElementById('scrapbookCounter').textContent = `${String(albumIdx + 1).padStart(2, '0')} / ${String(filteredAlbum.length).padStart(2, '0')}`;
+
             if (frame) {
                 frame.classList.toggle('flip-right', albumIdx % 2 === 1);
                 frame.classList.remove('animating');
@@ -726,31 +618,58 @@
         }, animate ? 120 : 0);
     }
 
-    function ensureAlbumRendered() {
+    function renderFilmstrip() {
+        const strip = document.getElementById('filmstrip');
+        if (!strip) return;
+        filteredAlbum = getFilteredAlbum();
+        strip.innerHTML = filteredAlbum.map((item, i) => `
+            <button class="film-thumb ${i === albumIdx ? 'active' : ''}" type="button" onclick="jumpAlbum(${i})" aria-label="Ver recuerdo ${i + 1}">
+                <img src="${encodeURI(item.src)}" alt="${item.desc}" loading="lazy" decoding="async">
+            </button>
+        `).join('');
+    }
+
+    function ensureAlbumReady() {
         if (albumReady) return;
         albumReady = true;
-        const strip = document.getElementById('filmstrip');
-        if (strip) {
-            strip.innerHTML = CFG.album.map((item, i) => `
-                <button class="film-thumb ${i === 0 ? 'active' : ''}" type="button" onclick="jumpAlbum(${i})" aria-label="Ver recuerdo ${i + 1}">
-                    <img src="${encodeURI(item.src)}" alt="${item.tag}" loading="lazy" decoding="async">
-                </button>
+
+        const filtersEl = document.getElementById('albumFilters');
+        if (filtersEl) {
+            filtersEl.innerHTML = CFG.albumCategories.map(cat => `
+                <button class="filter-pill ${cat === currentCategory ? 'active' : ''}" type="button" data-cat="${cat}">${cat}</button>
+            `).join('');
+            filtersEl.querySelectorAll('.filter-pill').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentCategory = btn.dataset.cat;
+                    albumIdx = 0;
+                    filtersEl.querySelectorAll('.filter-pill').forEach(b => b.classList.toggle('active', b === btn));
+                    renderFilmstrip();
+                    renderAlbumItem(true);
+                });
+            });
+        }
+
+        const chatsEl = document.getElementById('chatSnippets');
+        if (chatsEl) {
+            chatsEl.innerHTML = CFG.chatSnippets.map(c => `
+                <div class="chat-bubble ${c.from === 'me' ? 'from-me' : 'from-her'}">
+                    <p>${c.text}</p>
+                    <div class="chat-meta"><span>${c.from === 'me' ? 'Tu niño' : 'Corazón'}</span><span>${c.time}</span></div>
+                </div>
             `).join('');
         }
+
+        renderFilmstrip();
         renderAlbumItem(false);
     }
 
     window.stepAlbum = function (dir, fromLightbox = false) {
-        const total = CFG.album.length;
-        albumIdx = (albumIdx + dir + total) % total;
+        if (!filteredAlbum.length) return;
+        albumIdx = (albumIdx + dir + filteredAlbum.length) % filteredAlbum.length;
         renderAlbumItem(!fromLightbox);
     };
-    window.jumpAlbum = function (idx) {
-        albumIdx = idx;
-        renderAlbumItem(true);
-    };
+    window.jumpAlbum = function (idx) { albumIdx = idx; renderAlbumItem(true); };
 
-    // Swipe horizontal sobre el marco del álbum
     const scrapFrame = document.getElementById('scrapbookFrame');
     if (scrapFrame) {
         scrapFrame.addEventListener('touchstart', e => { albumTouchX = e.changedTouches[0].clientX; }, { passive: true });
@@ -760,14 +679,14 @@
         }, { passive: true });
     }
 
-    // Lightbox pantalla completa
     function updateLightboxContent() {
         const lb = document.getElementById('lightbox');
         if (!lb || !lb.classList.contains('open')) return;
-        const item = CFG.album[albumIdx];
+        const item = filteredAlbum[albumIdx];
+        if (!item) return;
         document.getElementById('lightboxImg').src = encodeURI(item.src);
-        document.getElementById('lightboxCaption').textContent = item.caption;
-        document.getElementById('lightboxCounter').textContent = `${albumIdx + 1} / ${CFG.album.length}`;
+        document.getElementById('lightboxCaption').textContent = `${item.desc} — «${item.quote}»`;
+        document.getElementById('lightboxCounter').textContent = `${albumIdx + 1} / ${filteredAlbum.length}`;
     }
     window.openAlbumLightbox = function () {
         const lb = document.getElementById('lightbox');
@@ -800,81 +719,386 @@
     });
 
     // ---------------------------------------------------------------------
-    // ACTO V · CAJA DE REGALO INTERACTIVA + CARTA + CIERRE
+    // 05 · TU PEQUEÑO MUNDO (GATITOS, PATINES, DULCES, RECETA, ONE PIECE)
     // ---------------------------------------------------------------------
-    let giftTaps = 0;
-    const giftWhispers = [
-        'Desatando el listón dorado...',
-        'Un toque más, mi niña hermosa...',
-        'Para ti, con todo mi amor.'
-    ];
+    function buildCatSvg(color) {
+        return `
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M16 26 L14 12 L26 20 C29 19 35 19 38 20 L50 12 L48 26 C52 31 53 38 50 45 C46 52 39 55 32 55 C25 55 18 52 14 45 C11 38 12 31 16 26 Z" fill="${color}" fill-opacity="0.28" stroke="${color}" stroke-width="1.8" stroke-linejoin="round"/>
+                <circle cx="25" cy="35" r="2.2" fill="#FFF8E7"/>
+                <circle cx="39" cy="35" r="2.2" fill="#FFF8E7"/>
+                <path d="M29 41 Q32 44 35 41" stroke="#FFF8E7" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="12" y1="38" x2="20" y2="39" stroke="${color}" stroke-width="1.2" opacity="0.8"/>
+                <line x1="44" y1="39" x2="52" y2="38" stroke="${color}" stroke-width="1.2" opacity="0.8"/>
+            </svg>
+        `;
+    }
 
-    (function initAct5() {
-        const box = document.getElementById('birthdayLetter');
-        if (box) {
-            box.innerHTML = `
-                <h3>${CFG.letter.title}</h3>
-                ${CFG.letter.paragraphs.map(p => `<p>${p}</p>`).join('')}
-                <div class="letter-sign">${CFG.letter.signature}</div>
-            `;
+    (function initWorld() {
+        const catsRow = document.getElementById('catsRow');
+        if (catsRow) {
+            catsRow.innerHTML = CFG.cats.map((c, i) => `
+                <button class="cat-btn" type="button" data-cat-idx="${i}">
+                    ${buildCatSvg(c.color)}
+                    <span>${c.name.split(' ')[1]}</span>
+                </button>
+            `).join('');
+            catsRow.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.dataset.catIdx);
+                    catsRow.querySelectorAll('.cat-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+                    document.getElementById('catNote').textContent = CFG.cats[idx].msg;
+                });
+            });
         }
-        const waBtn = document.getElementById('waFinaleBtn');
-        if (waBtn) {
-            waBtn.href = `https://wa.me/${CFG.whatsappPhone}?text=${encodeURIComponent(CFG.whatsappFinalMessage)}`;
+
+        const sweetsRow = document.getElementById('sweetsRow');
+        if (sweetsRow) {
+            sweetsRow.innerHTML = CFG.sweets.map((s, i) => `
+                <button class="sweet-btn" type="button" data-sweet-idx="${i}">${s.label}</button>
+            `).join('');
+            sweetsRow.querySelectorAll('.sweet-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.dataset.sweetIdx);
+                    sweetsRow.querySelectorAll('.sweet-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+                    document.getElementById('sweetNote').textContent = CFG.sweets[idx].msg;
+                });
+            });
         }
+
+        const recipeList = document.getElementById('recipeList');
+        if (recipeList) {
+            recipeList.innerHTML = CFG.recipe.map(step => `<li>${step}</li>`).join('');
+        }
+    })();
+
+    let skateMsgIdx = 0;
+    window.spinSkates = function () {
+        const stage = document.getElementById('skateStage');
+        stage.classList.remove('rolling');
+        void stage.offsetWidth;
+        stage.classList.add('rolling');
+        document.getElementById('skateNote').textContent = CFG.skateMessages[skateMsgIdx % CFG.skateMessages.length];
+        skateMsgIdx++;
+    };
+
+    let opIdx = 0;
+    window.triggerOnePieceNote = function () {
+        const icon = document.getElementById('compassIcon');
+        icon.classList.remove('spin');
+        void icon.offsetWidth;
+        icon.classList.add('spin');
+        const note = CFG.onePieceNotes[opIdx % CFG.onePieceNotes.length];
+        document.getElementById('onePieceTitle').textContent = note.title;
+        document.getElementById('onePieceBody').textContent = note.body;
+        opIdx++;
+    };
+
+    // ---------------------------------------------------------------------
+    // 06 · UNA CARTA QUE SE ESCRIBE PARA ELLA (SELLO + PROGRESIVA)
+    // ---------------------------------------------------------------------
+    let letterTimers = [];
+    let letterOpened = false;
+
+    (function initLetterContent() {
+        document.getElementById('letterHeading').textContent = CFG.letter.title;
+        document.getElementById('letterBodyFlow').innerHTML = CFG.letter.paragraphs
+            .map(p => `<p class="letter-p">${p}</p>`)
+            .join('');
+        document.getElementById('letterSign').innerHTML = CFG.letter.signature;
+
         const songTitle = document.getElementById('birthdaySongTitle');
         if (songTitle) {
             songTitle.textContent = (CFG.birthdaySpecialSong && CFG.birthdaySpecialSong.enabled)
                 ? `${CFG.birthdaySpecialSong.title} · ${CFG.birthdaySpecialSong.artist}`
-                : 'Nuestra canción · Especial para tus 23';
+                : 'Arrullo de Estrellas · Zoé';
         }
     })();
 
-    window.tapGiftBox = function () {
-        if (giftTaps >= 3) return;
-        giftTaps++;
-        const btn = document.getElementById('giftBoxBtn');
-        const whisper = document.getElementById('giftWhisper');
-        const dots = document.querySelectorAll('#giftDots span');
+    window.unsealBirthdayLetter = function () {
+        if (letterOpened) return;
+        letterOpened = true;
+        document.getElementById('sealedLetterStage').hidden = true;
+        document.getElementById('openLetterStage').hidden = false;
+        burstSparks(0.5, 42);
 
-        btn.dataset.taps = String(giftTaps);
-        btn.classList.remove('shake');
-        void btn.offsetWidth;
-        btn.classList.add('shake');
+        const paras = [...document.querySelectorAll('#letterBodyFlow .letter-p')];
+        letterTimers.forEach(t => clearTimeout(t));
+        letterTimers = [];
 
-        if (dots[giftTaps - 1]) dots[giftTaps - 1].classList.add('lit');
-        if (whisper) whisper.textContent = giftWhispers[giftTaps - 1];
-
-        if (giftTaps >= 3) {
-            triggerGoldConfetti(0.55, 70);
-            setTimeout(() => {
-                document.getElementById('giftStage').hidden = true;
-                document.getElementById('letterReveal').hidden = false;
-                document.getElementById('finaleHeading').textContent = 'Para ti, en tus 23 años';
-            }, 480);
-        }
+        paras.forEach((p, i) => {
+            const t = setTimeout(() => p.classList.add('shown'), i * 850 + 200);
+            letterTimers.push(t);
+        });
+        const endT = setTimeout(() => finishLetterReveal(), paras.length * 850 + 450);
+        letterTimers.push(endT);
     };
 
-    window.restartStory = function () {
-        candlesExtinguished = false;
-        holdProgress = 0;
-        cakeStage.classList.remove('extinguished', 'blowing');
+    function finishLetterReveal() {
+        document.querySelectorAll('#letterBodyFlow .letter-p').forEach(p => p.classList.add('shown'));
+        document.getElementById('letterSign').hidden = false;
+        document.getElementById('letterClosingQuote').hidden = false;
+        document.getElementById('showAllLetterBtn').hidden = true;
+    }
+
+    window.revealAllLetterNow = function () {
+        letterTimers.forEach(t => clearTimeout(t));
+        letterTimers = [];
+        finishLetterReveal();
+    };
+
+    // ---------------------------------------------------------------------
+    // 07 · TRES PEQUEÑAS SORPRESAS (3 REGALOS INDIVIDUALES)
+    // ---------------------------------------------------------------------
+    function buildMiniGiftSvg(accent) {
+        return `
+            <svg class="mini-gift-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <g class="mini-gift-lid">
+                    <path d="M60 36 C46 18 34 32 47 40 C52 43 57 40 60 36 Z" fill="${accent}"/>
+                    <path d="M60 36 C74 18 86 32 73 40 C68 43 63 40 60 36 Z" fill="${accent}"/>
+                    <circle cx="60" cy="37" r="4.5" fill="#FFF8E7"/>
+                    <rect x="20" y="40" width="80" height="17" rx="5" fill="#3B1966" stroke="${accent}" stroke-opacity="0.7" stroke-width="1.3"/>
+                    <rect x="53" y="40" width="14" height="17" fill="${accent}"/>
+                </g>
+                <rect x="26" y="57" width="68" height="48" rx="7" fill="#250D42" stroke="#DC95FF" stroke-opacity="0.4" stroke-width="1.2"/>
+                <rect x="53" y="57" width="14" height="48" fill="${accent}"/>
+                <rect x="26" y="76" width="68" height="9" fill="${accent}" fill-opacity="0.82"/>
+            </svg>
+        `;
+    }
+
+    (function initSurprises() {
+        const trio = document.getElementById('giftsTrio');
+        if (!trio) return;
+        const accents = ['#F5D08A', '#DC95FF', '#FFBEFB'];
+        trio.innerHTML = CFG.surprises.map((s, i) => `
+            <div class="gift-slot" id="giftSlot-${i}">
+                <span class="gift-slot-num">${s.num}</span>
+                <button class="gift-slot-btn" type="button" onclick="openSurprise(${i})" aria-label="Abrir ${s.title}">
+                    ${buildMiniGiftSvg(accents[i % accents.length])}
+                </button>
+                <h3 class="gift-slot-title">${s.title}</h3>
+                <p class="gift-slot-hint" id="giftHint-${i}">${s.hint}</p>
+                <p class="gift-slot-msg" id="giftMsg-${i}" hidden>${s.body}</p>
+            </div>
+        `).join('');
+    })();
+
+    window.openSurprise = function (idx) {
+        const slot = document.getElementById(`giftSlot-${idx}`);
+        if (!slot || slot.classList.contains('opened')) return;
+        slot.classList.add('opened');
+        document.getElementById(`giftHint-${idx}`).hidden = true;
+        document.getElementById(`giftMsg-${idx}`).hidden = false;
+        burstSparks(0.55, 34);
+    };
+
+    // ---------------------------------------------------------------------
+    // 08 · GRAN FINAL: CIELO DE LINTERNAS + ESTRELLA FUGAZ + MENSAJE FINAL
+    // ---------------------------------------------------------------------
+    const lanternCanvas = document.getElementById('lanternCanvas');
+    const lCtx = lanternCanvas ? lanternCanvas.getContext('2d') : null;
+    const WISH_STORAGE_KEY = 'universo23_user_wishes_v1';
+
+    let lanternRaf = null;
+    let lastLanternTs = 0;
+    let lanterns = [];
+    let skyStars = [];
+    let shootingStars = [];
+
+    function getUserWishes() {
+        try { return JSON.parse(localStorage.getItem(WISH_STORAGE_KEY) || '[]'); }
+        catch { return []; }
+    }
+    function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function renderSavedWishes() {
+        const box = document.getElementById('savedWishes');
+        if (!box) return;
+        box.innerHTML = getUserWishes().map(w => `<span class="saved-wish-chip">Tu deseo: ${escapeHtml(w)}</span>`).join('');
+    }
+
+    function spawnLantern(xNorm, yNorm, isPersonal = false) {
+        lanterns.push({
+            x: xNorm,
+            y: yNorm,
+            vx: (Math.random() - 0.5) * 0.0005,
+            vy: -(Math.random() * 0.0014 + 0.0009),
+            w: isPersonal ? 24 : (Math.random() * 7 + 14),
+            phase: Math.random() * Math.PI * 2,
+            personal: isPersonal
+        });
+        if (lanterns.length > 22) lanterns.shift();
+    }
+
+    function launchShootingStar() {
+        shootingStars.push({
+            x: 0.08 + Math.random() * 0.35,
+            y: 0.08 + Math.random() * 0.25,
+            vx: 0.022,
+            vy: 0.011,
+            life: 1.0
+        });
+        spawnLantern(0.25 + Math.random() * 0.5, 0.92, true);
+    }
+    window.launchShootingStar = launchShootingStar;
+
+    function resizeLanternCanvas() {
+        if (!lanternCanvas || !lCtx) return;
+        const rect = lanternCanvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        lanternCanvas.width = rect.width * dpr;
+        lanternCanvas.height = rect.height * dpr;
+        lCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawLanterns(now = 0) {
+        lanternRaf = null;
+        if (currentScene !== 8 || !lanternCanvas || !lCtx) return;
+
+        const minDelta = hasFinePointer ? 20 : 33;
+        if (now - lastLanternTs >= minDelta) {
+            lastLanternTs = now;
+            const w = lanternCanvas.clientWidth;
+            const h = lanternCanvas.clientHeight;
+            if (w && h) {
+                lCtx.clearRect(0, 0, w, h);
+
+                // Estrellas del cielo
+                skyStars.forEach(s => {
+                    const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(now * 0.002 + s.p));
+                    lCtx.fillStyle = `rgba(255, 248, 231, ${a})`;
+                    lCtx.beginPath();
+                    lCtx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+                    lCtx.fill();
+                });
+
+                // Estrellas fugaces doradas
+                shootingStars = shootingStars.filter(st => st.life > 0.02);
+                shootingStars.forEach(st => {
+                    st.x += st.vx;
+                    st.y += st.vy;
+                    st.life *= 0.945;
+
+                    const sx = st.x * w;
+                    const sy = st.y * h;
+                    const tx = (st.x - st.vx * 6.5) * w;
+                    const ty = (st.y - st.vy * 6.5) * h;
+
+                    const tail = lCtx.createLinearGradient(sx, sy, tx, ty);
+                    tail.addColorStop(0, `rgba(255, 248, 231, ${st.life})`);
+                    tail.addColorStop(0.35, `rgba(245, 208, 138, ${st.life * 0.7})`);
+                    tail.addColorStop(1, 'rgba(220, 149, 255, 0)');
+                    lCtx.strokeStyle = tail;
+                    lCtx.lineWidth = 2.6;
+                    lCtx.lineCap = 'round';
+                    lCtx.beginPath();
+                    lCtx.moveTo(sx, sy);
+                    lCtx.lineTo(tx, ty);
+                    lCtx.stroke();
+
+                    lCtx.fillStyle = `rgba(255, 255, 255, ${st.life})`;
+                    lCtx.beginPath();
+                    lCtx.arc(sx, sy, 3.2, 0, Math.PI * 2);
+                    lCtx.fill();
+                });
+
+                // Linternas flotantes
+                lanterns.forEach(ln => {
+                    ln.y += ln.vy;
+                    ln.x += ln.vx + Math.sin(now * 0.0012 + ln.phase) * 0.00035;
+                    if (ln.y < -0.14) { ln.y = 1.08; ln.x = 0.1 + Math.random() * 0.8; }
+                    const px = ln.x * w;
+                    const py = ln.y * h;
+                    const lw = ln.w;
+                    const lh = lw * 1.32;
+
+                    const glow = lCtx.createRadialGradient(px, py, 2, px, py, lw * 2.1);
+                    glow.addColorStop(0, ln.personal ? 'rgba(255, 244, 214, 0.72)' : 'rgba(255, 196, 107, 0.5)');
+                    glow.addColorStop(0.5, ln.personal ? 'rgba(220, 149, 255, 0.25)' : 'rgba(245, 158, 11, 0.14)');
+                    glow.addColorStop(1, 'rgba(245, 158, 11, 0)');
+                    lCtx.fillStyle = glow;
+                    lCtx.beginPath();
+                    lCtx.arc(px, py, lw * 2.1, 0, Math.PI * 2);
+                    lCtx.fill();
+
+                    const bodyGrad = lCtx.createLinearGradient(px, py - lh / 2, px, py + lh / 2);
+                    bodyGrad.addColorStop(0, ln.personal ? '#FFF8E7' : '#FDE68A');
+                    bodyGrad.addColorStop(0.6, ln.personal ? '#E9D5FF' : '#F59E0B');
+                    bodyGrad.addColorStop(1, '#FFFBEB');
+                    lCtx.fillStyle = bodyGrad;
+                    lCtx.beginPath();
+                    lCtx.roundRect(px - lw / 2, py - lh / 2, lw, lh, lw * 0.32);
+                    lCtx.fill();
+                });
+            }
+        }
+        lanternRaf = requestAnimationFrame(drawLanterns);
+    }
+
+    function startLanternLoop() { if (!lanternRaf && currentScene === 8) lanternRaf = requestAnimationFrame(drawLanterns); }
+    function stopLanternLoop() { if (lanternRaf) { cancelAnimationFrame(lanternRaf); lanternRaf = null; } }
+
+    (function initFinale() {
+        skyStars = Array.from({ length: 68 }, () => ({ x: Math.random(), y: Math.random() * 0.85, r: Math.random() * 1.2 + 0.4, p: Math.random() * Math.PI * 2 }));
+        for (let i = 0; i < 8; i++) spawnLantern(0.1 + Math.random() * 0.8, 0.15 + Math.random() * 0.78, false);
+
+        document.getElementById('finalMessageBody').innerHTML = CFG.finalMessage.map(p => `<p>${p}</p>`).join('');
+        const waBtn = document.getElementById('waFinaleBtn');
+        if (waBtn) waBtn.href = `https://wa.me/${CFG.whatsappPhone}?text=${encodeURIComponent(CFG.whatsappFinalMessage)}`;
+        renderSavedWishes();
+
+        if (lanternCanvas) {
+            window.addEventListener('resize', () => { if (currentScene === 8) resizeLanternCanvas(); });
+            lanternCanvas.addEventListener('click', e => {
+                const rect = lanternCanvas.getBoundingClientRect();
+                spawnLantern((e.clientX - rect.left) / rect.width, (e.clientY - rect.top) / rect.height, false);
+            });
+        }
+    })();
+
+    window.makeFinalWish = function () {
+        launchShootingStar();
+        setTimeout(launchShootingStar, 450);
+        burstSparks(0.45, 70);
+        document.getElementById('wishTriggerWrap').hidden = true;
+        document.getElementById('finalMessageCard').hidden = false;
+        showToast('Tu deseo ya cruzó el cielo en una estrella fugaz.');
+    };
+
+    window.releasePersonalWish = function (e) {
+        e.preventDefault();
+        const input = document.getElementById('userWishInput');
+        const val = (input?.value || '').trim();
+        if (!val) { showToast('Escribe tu deseo para soltar tu linterna.'); return; }
+        const list = getUserWishes();
+        list.unshift(val);
+        try { localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify(list.slice(0, 6))); } catch {}
+        input.value = '';
+        spawnLantern(0.5, 0.9, true);
+        launchShootingStar();
+        renderSavedWishes();
+        showToast('Tu linterna ya va subiendo al cielo.');
+    };
+
+    window.restartUniverse = function () {
+        candlesOut = false;
+        holdPct = 0;
+        cakeStage?.classList.remove('extinguished', 'blowing');
         document.body.classList.remove('candles-out');
-        candleControls.hidden = false;
-        wishGranted.hidden = true;
+        if (candleControls) candleControls.hidden = false;
+        if (candleWishReveal) candleWishReveal.hidden = true;
         if (holdFill) holdFill.style.width = '0%';
-        if (holdLabel) holdLabel.textContent = 'Mantén presionado para soplar';
-        candlePrompt.textContent = 'Cierra los ojos un instante, mi niña hermosa. Pide un deseo para tus 23 años y apaga las velas para comenzar tu noche.';
+        if (holdLabel) holdLabel.textContent = 'Mantén presionado o toca las velas';
 
-        giftTaps = 0;
-        const btn = document.getElementById('giftBoxBtn');
-        if (btn) btn.dataset.taps = '0';
-        document.querySelectorAll('#giftDots span').forEach(d => d.classList.remove('lit'));
-        document.getElementById('giftStage').hidden = false;
-        document.getElementById('letterReveal').hidden = true;
-        document.getElementById('finaleHeading').textContent = 'Un último regalo para ti';
-        document.getElementById('giftWhisper').textContent = 'Toca la caja tres veces para desatar el listón y abrir tu carta de cumpleaños.';
+        document.getElementById('wishTriggerWrap').hidden = false;
+        document.getElementById('finalMessageCard').hidden = true;
 
-        goToAct(1);
+        universeUnlocked = false;
+        document.body.classList.add('intro-locked');
+        document.getElementById('storyHeader')?.setAttribute('aria-hidden', 'true');
+        goToScene(1);
     };
 })();

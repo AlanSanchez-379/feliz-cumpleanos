@@ -3,411 +3,580 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#120621">
-<meta name="description" content="Una historia interactiva de cumpleaños para Corazón · 23 años.">
-<title>Feliz cumpleaños, Corazón · 23</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2318092b'/%3E%3Cpath fill='%23F5D08A' d='M32 10l4.5 14.5L51 29l-14.5 4.5L32 48l-4.5-14.5L13 29l14.5-4.5z'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#10051d">
+<meta name="description" content="Un universo para ti, Corazón · Feliz cumpleaños 23.">
+<title>Un universo para ti, Corazón · 23</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23160728'/%3E%3Cpath fill='%23F5D08A' d='M32 10l4.5 14.5L51 29l-14.5 4.5L32 48l-4.5-14.5L13 29l14.5-4.5z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/styles.css">
 </head>
-<body data-act="1">
+<body data-scene="1" class="intro-locked">
 
-<!-- Fondo atmosférico evolutivo por Acto -->
-<div class="ambient-stage" aria-hidden="true">
+<!-- Fondo atmosférico evolutivo con parallax sutil -->
+<div class="ambient-stage" id="ambientStage" aria-hidden="true">
     <div class="ambient-orb orb-1"></div>
     <div class="ambient-orb orb-2"></div>
     <div class="ambient-orb orb-3"></div>
     <div class="ambient-candlelight" id="ambientCandlelight"></div>
 </div>
 
-<!-- Polvo de estrellas y pétalos luminosos -->
+<!-- Polvo dorado, estrellas y destellos flotantes -->
 <div class="stardust-layer" id="stardustLayer" aria-hidden="true"></div>
 
-<!-- Ornamentos botánicos sutiles en esquinas (SVG vectorial minimalista) -->
+<!-- Detalles botánicos vectoriales sutiles -->
 <div class="botanical-corner top-left" aria-hidden="true">
     <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1">
         <path d="M12 148 C28 96 64 52 142 18" opacity="0.45"/>
-        <path d="M44 96 C26 78 24 56 38 42 C52 54 54 76 44 96 Z" opacity="0.35"/>
-        <path d="M74 68 C64 46 72 26 90 18 C96 36 88 56 74 68 Z" opacity="0.35"/>
-        <path d="M62 84 C84 82 104 92 114 110 C92 112 72 102 62 84 Z" opacity="0.3"/>
+        <path d="M44 96 C26 78 24 56 38 42 C52 54 54 76 44 96 Z" opacity="0.34"/>
+        <path d="M74 68 C64 46 72 26 90 18 C96 36 88 56 74 68 Z" opacity="0.34"/>
+        <path d="M62 84 C84 82 104 92 114 110 C92 112 72 102 62 84 Z" opacity="0.28"/>
         <circle cx="136" cy="20" r="2.2" fill="currentColor" opacity="0.7"/>
-        <circle cx="110" cy="48" r="1.5" fill="currentColor" opacity="0.55"/>
+        <circle cx="110" cy="48" r="1.4" fill="currentColor" opacity="0.5"/>
     </svg>
 </div>
 <div class="botanical-corner bottom-right" aria-hidden="true">
     <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1">
         <path d="M12 148 C28 96 64 52 142 18" opacity="0.45"/>
-        <path d="M44 96 C26 78 24 56 38 42 C52 54 54 76 44 96 Z" opacity="0.35"/>
-        <path d="M74 68 C64 46 72 26 90 18 C96 36 88 56 74 68 Z" opacity="0.35"/>
+        <path d="M44 96 C26 78 24 56 38 42 C52 54 54 76 44 96 Z" opacity="0.34"/>
+        <path d="M74 68 C64 46 72 26 90 18 C96 36 88 56 74 68 Z" opacity="0.34"/>
         <circle cx="136" cy="20" r="2.2" fill="currentColor" opacity="0.7"/>
     </svg>
 </div>
 
-<!-- Cursor suave solo para PC -->
+<!-- Cursor suave solo PC -->
 <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
 
-<!-- Reproductor de audio persistente (sin interrupciones entre actos) -->
+<!-- Reproductor global persistente -->
 <audio id="playerAudio" preload="none"></audio>
 
-<!-- Barra superior minimalista de navegación narrativa (5 Actos) -->
-<header class="act-header">
-    <nav class="act-rail" aria-label="Recorrido de cumpleaños">
-        <button class="act-step active" type="button" data-go-act="1" aria-label="Acto I: Velas">
-            <span class="act-roman">I</span>
-            <span class="act-name">Deseo</span>
-        </button>
-        <button class="act-step" type="button" data-go-act="2" aria-label="Acto II: 23 años">
-            <span class="act-roman">II</span>
-            <span class="act-name">23 Años</span>
-        </button>
-        <button class="act-step" type="button" data-go-act="3" aria-label="Acto III: Linternas">
-            <span class="act-roman">III</span>
-            <span class="act-name">Cielo</span>
-        </button>
-        <button class="act-step" type="button" data-go-act="4" aria-label="Acto IV: Álbum">
-            <span class="act-roman">IV</span>
-            <span class="act-name">Álbum</span>
-        </button>
-        <button class="act-step" type="button" data-go-act="5" aria-label="Acto V: Regalo">
-            <span class="act-roman">V</span>
-            <span class="act-name">Regalo</span>
-        </button>
-    </nav>
+<!-- Barra superior discreta de recorrido (aparece al abrir la invitación) -->
+<header class="story-header" id="storyHeader" aria-hidden="true">
+    <div class="progress-shell">
+        <nav class="scene-rail" id="sceneRail" aria-label="Recorrido de tu universo">
+            <button class="rail-pill active" type="button" data-go-scene="1" title="La invitación"><span>01</span><em>Inicio</em></button>
+            <button class="rail-pill" type="button" data-go-scene="2" title="Hoy es tu día"><span>02</span><em>Tu día</em></button>
+            <button class="rail-pill" type="button" data-go-scene="3" title="Un jardín para ti"><span>03</span><em>Jardín</em></button>
+            <button class="rail-pill" type="button" data-go-scene="4" title="Nuestro universo"><span>04</span><em>Álbum</em></button>
+            <button class="rail-pill" type="button" data-go-scene="5" title="Tu pequeño mundo"><span>05</span><em>Tus gustos</em></button>
+            <button class="rail-pill" type="button" data-go-scene="6" title="Una carta para ti"><span>06</span><em>Carta</em></button>
+            <button class="rail-pill" type="button" data-go-scene="7" title="Tres sorpresas"><span>07</span><em>Sorpresas</em></button>
+            <button class="rail-pill" type="button" data-go-scene="8" title="Un deseo para ti"><span>08</span><em>Deseo</em></button>
+        </nav>
+        <div class="story-progress-bar" aria-hidden="true">
+            <div class="story-progress-fill" id="storyProgressFill"></div>
+        </div>
+    </div>
 </header>
 
-<!-- Escenario principal de los 5 Actos -->
-<main class="story-viewport" id="storyViewport">
+<main class="universe-viewport" id="universeViewport">
 
-    <!-- ============================================================
-         ACTO I · PIDE UN DESEO (PASTEL Y VELAS INTERACTIVAS "23")
-         ============================================================ -->
-    <section class="act-scene active" id="act-1" data-act-scene="1" aria-label="Acto I: Pide un deseo">
-        <div class="scene-inner act1-inner">
-            <span class="eyebrow">9 de diciembre · Acto I</span>
-            <h1 class="hero-title">
-                Feliz cumpleaños,
-                <span class="hero-accent">Corazón</span>
-            </h1>
-            <p class="scene-lead" id="candlePrompt">
-                Cierra los ojos un instante, mi niña hermosa. Pide un deseo para tus 23 años y apaga las velas para comenzar tu noche.
-            </p>
-
-            <!-- Pastel artesanal minimalista con velas "2" y "3" -->
-            <div class="cake-stage" id="cakeStage">
-                <div class="candle-halo" id="candleHalo"></div>
-                <svg class="cake-svg" viewBox="0 0 280 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pastel de cumpleaños número 23 con velas encendidas">
-                    <defs>
-                        <linearGradient id="cakeGold" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#FFF4D6"/>
-                            <stop offset="50%" stop-color="#F5D08A"/>
-                            <stop offset="100%" stop-color="#D49B4B"/>
-                        </linearGradient>
-                        <linearGradient id="cakeFrosting" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#FFF9EC"/>
-                            <stop offset="100%" stop-color="#F3DFC8"/>
-                        </linearGradient>
-                        <linearGradient id="cakeBody" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#4A2178"/>
-                            <stop offset="55%" stop-color="#2D124F"/>
-                            <stop offset="100%" stop-color="#1E0B38"/>
-                        </linearGradient>
-                        <radialGradient id="flameCore" cx="50%" cy="70%" r="60%">
-                            <stop offset="0%" stop-color="#FFFFFF"/>
-                            <stop offset="40%" stop-color="#FFE79E"/>
-                            <stop offset="78%" stop-color="#FF9E44"/>
-                            <stop offset="100%" stop-color="#FF6B2B" stop-opacity="0"/>
-                        </radialGradient>
-                        <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stop-color="#FFD480" stop-opacity="0.72"/>
-                            <stop offset="100%" stop-color="#FFD480" stop-opacity="0"/>
-                        </radialGradient>
-                    </defs>
-
-                    <!-- Plato dorado sutil -->
-                    <ellipse cx="140" cy="222" rx="108" ry="12" fill="#0B0414" fill-opacity="0.55"/>
-                    <ellipse cx="140" cy="217" rx="102" ry="10" fill="url(#cakeGold)" fill-opacity="0.22" stroke="url(#cakeGold)" stroke-opacity="0.55" stroke-width="1.2"/>
-
-                    <!-- Base del pastel -->
-                    <rect x="64" y="146" width="152" height="68" rx="16" fill="url(#cakeBody)" stroke="#F5D08A" stroke-opacity="0.32" stroke-width="1.4"/>
-                    <!-- Banda lavanda sutil -->
-                    <rect x="64" y="176" width="152" height="10" fill="#DC95FF" fill-opacity="0.22"/>
-                    <!-- Glaseado crema con ondas delicadas -->
-                    <path d="M64 154 C64 143 74 136 86 136 H194 C206 136 216 143 216 154 V162 C205 168 196 157 185 162 C174 167 166 157 155 163 C144 169 136 157 125 163 C114 169 106 157 95 162 C84 167 74 159 64 163 Z" fill="url(#cakeFrosting)"/>
-                    <!-- Perlas doradas decorativas -->
-                    <circle cx="88" cy="196" r="2.6" fill="url(#cakeGold)"/>
-                    <circle cx="114" cy="196" r="2.6" fill="url(#cakeGold)"/>
-                    <circle cx="140" cy="196" r="3.2" fill="#DC95FF"/>
-                    <circle cx="166" cy="196" r="2.6" fill="url(#cakeGold)"/>
-                    <circle cx="192" cy="196" r="2.6" fill="url(#cakeGold)"/>
-
-                    <!-- Piso superior -->
-                    <rect x="92" y="106" width="96" height="36" rx="12" fill="url(#cakeBody)" stroke="#F5D08A" stroke-opacity="0.38" stroke-width="1.2"/>
-                    <path d="M92 113 C92 105 100 100 109 100 H171 C180 100 188 105 188 113 V118 C179 123 170 115 160 119 C150 123 142 115 132 119 C122 123 114 115 104 119 C98 121 94 119 92 118 Z" fill="url(#cakeFrosting)"/>
-
-                    <!-- Velas 2 y 3 -->
-                    <g class="candles-group">
-                        <!-- Vela izquierda ("2") -->
-                        <rect x="115" y="64" width="12" height="38" rx="4" fill="url(#cakeGold)"/>
-                        <line x1="121" y1="57" x2="121" y2="64" stroke="#FFF4D6" stroke-width="1.8" stroke-linecap="round"/>
-                        <text x="121" y="90" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="11" font-weight="700" fill="#2A1047">2</text>
-
-                        <!-- Vela derecha ("3") -->
-                        <rect x="153" y="64" width="12" height="38" rx="4" fill="url(#cakeGold)"/>
-                        <line x1="159" y1="57" x2="159" y2="64" stroke="#FFF4D6" stroke-width="1.8" stroke-linecap="round"/>
-                        <text x="159" y="90" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="11" font-weight="700" fill="#2A1047">3</text>
-                    </g>
-
-                    <!-- Flamas vivas -->
-                    <g class="flames-group" id="flamesGroup">
-                        <g class="flame" id="flameLeft" style="transform-origin: 121px 56px;">
-                            <circle cx="121" cy="44" r="26" fill="url(#flameGlow)"/>
-                            <path d="M121 24 C129 36 130 48 121 56 C112 48 113 36 121 24 Z" fill="url(#flameCore)"/>
-                        </g>
-                        <g class="flame" id="flameRight" style="transform-origin: 159px 56px;">
-                            <circle cx="159" cy="44" r="26" fill="url(#flameGlow)"/>
-                            <path d="M159 24 C167 36 168 48 159 56 C150 48 151 36 159 24 Z" fill="url(#flameCore)"/>
-                        </g>
-                    </g>
-
-                    <!-- Humo delicado al apagarse -->
-                    <g class="smoke-group" id="smokeGroup">
-                        <path class="smoke-wisp" d="M121 55 C116 42 126 30 120 14" stroke="#FFF4D6" stroke-width="2" stroke-linecap="round" fill="none"/>
-                        <path class="smoke-wisp delay" d="M159 55 C164 42 154 30 160 14" stroke="#E9D5FF" stroke-width="2" stroke-linecap="round" fill="none"/>
-                    </g>
-                </svg>
+    <!-- ================================================================
+         01 · LA INVITACIÓN (SOBRE ILUMINADO EN CIELO OSCURO)
+         ================================================================ -->
+    <section class="story-scene active" id="scene-1" data-scene-id="1" aria-label="La invitación">
+        <div class="scene-wrap intro-wrap">
+            <span class="eyebrow fade-line" style="--d:0.1s">Un universo para ti</span>
+            <div class="intro-poetry">
+                <p class="poetry-line fade-line" style="--d:0.35s">Hay personas que hacen más bonito nuestro mundo…</p>
+                <p class="poetry-line highlight fade-line" style="--d:0.9s">Y luego estás tú, que haces que el mío sea especial.</p>
+                <p class="poetry-line script-line fade-line" style="--d:1.45s">Tengo algo para ti, mi niña hermosa.</p>
             </div>
 
-            <!-- Controles interactivos de soplido / toque -->
-            <div class="candle-controls" id="candleControls">
-                <button class="btn-luxury btn-hold" id="holdBlowBtn" type="button" aria-label="Mantén presionado para apagar las velas">
-                    <span class="hold-fill" id="holdFill"></span>
-                    <span class="btn-label" id="holdLabel">Mantén presionado para soplar</span>
-                </button>
-                <button class="btn-ghost" id="micBlowBtn" type="button">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/>
-                    </svg>
-                    <span id="micBtnLabel">O activar micrófono y soplar</span>
-                </button>
-                <p class="micro-hint" id="micStatus">Al apagarlas comienza la música y se abre tu historia.</p>
-            </div>
-
-            <!-- Revelación tras apagar las velas -->
-            <div class="wish-granted" id="wishGranted" hidden>
-                <p class="wish-granted-title">Tu deseo ya va camino a las estrellas, mi amor.</p>
-                <button class="btn-luxury btn-gold" type="button" onclick="goToAct(2)">
-                    Entrar a tus 23 años
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </button>
-            </div>
+            <!-- Sobre iluminado con sello dorado -->
+            <button class="invite-envelope-btn fade-line" style="--d:1.85s" id="inviteEnvelopeBtn" type="button" onclick="openInvitation()" aria-label="Abrir invitación de cumpleaños para Corazón">
+                <div class="invite-glow"></div>
+                <div class="invite-envelope" id="inviteEnvelope">
+                    <div class="invite-flap"></div>
+                    <div class="invite-letter-peek">
+                        <span class="script-name">Corazón</span>
+                        <span class="peek-sub">8 de diciembre · 23 años</span>
+                    </div>
+                    <div class="invite-pocket"></div>
+                    <div class="wax-seal">
+                        <span>23</span>
+                    </div>
+                </div>
+                <span class="invite-cta">Toca el sobre para descubrirlo</span>
+            </button>
         </div>
     </section>
 
-    <!-- ============================================================
-         ACTO II · 23 AÑOS ILUMINANDO EL MUNDO
-         ============================================================ -->
-    <section class="act-scene" id="act-2" data-act-scene="2" aria-label="Acto II: 23 años de luz">
-        <div class="scene-inner">
-            <div class="glass-card hero-card">
-                <span class="eyebrow">Acto II · Tu día en el mundo</span>
-                <h2 class="section-heading">23 años iluminando el mundo</h2>
-                <p class="scene-lead" id="ageLead">
-                    Desde el 9 de diciembre de 2003 el mundo tiene tu luz, tu sonrisa y tu forma tan bonita de existir.
-                </p>
+    <!-- ================================================================
+         02 · HOY ES TU DÍA (PASTEL 23 + VELAS + CUENTA REGRESIVA / RELOJ)
+         ================================================================ -->
+    <section class="story-scene" id="scene-2" data-scene-id="2" aria-label="Hoy es tu día">
+        <div class="scene-wrap">
+            <div class="glass-card">
+                <span class="eyebrow">02 · 8 de diciembre · 23 años</span>
+                <h1 class="display-title">
+                    Feliz cumpleaños,
+                    <span class="script-accent">Corazón</span>
+                </h1>
+                <blockquote class="hero-quote">
+                    «Hoy el mundo celebra que existes, y yo celebro la suerte de tenerte en mi vida».
+                </blockquote>
 
-                <!-- Reloj de vida (días, horas, minutos, segundos) -->
-                <div class="life-clock" id="lifeClock" aria-label="Tiempo iluminando el mundo">
+                <!-- Pastel digital artesanal con velas 2 y 3 -->
+                <div class="cake-stage" id="cakeStage" role="button" tabindex="0" aria-label="Pastel con velas 23. Toca o mantén presionado para apagarlas">
+                    <div class="candle-halo" id="candleHalo"></div>
+                    <svg class="cake-svg" viewBox="0 0 280 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="cakeGold" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#FFF4D6"/>
+                                <stop offset="50%" stop-color="#F5D08A"/>
+                                <stop offset="100%" stop-color="#D49B4B"/>
+                            </linearGradient>
+                            <linearGradient id="cakeFrosting" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#FFF9EC"/>
+                                <stop offset="100%" stop-color="#F3DFC8"/>
+                            </linearGradient>
+                            <linearGradient id="cakeBody" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#4A2178"/>
+                                <stop offset="55%" stop-color="#2D124F"/>
+                                <stop offset="100%" stop-color="#1E0B38"/>
+                            </linearGradient>
+                            <radialGradient id="flameCore" cx="50%" cy="70%" r="60%">
+                                <stop offset="0%" stop-color="#FFFFFF"/>
+                                <stop offset="40%" stop-color="#FFE79E"/>
+                                <stop offset="78%" stop-color="#FF9E44"/>
+                                <stop offset="100%" stop-color="#FF6B2B" stop-opacity="0"/>
+                            </radialGradient>
+                            <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#FFD480" stop-opacity="0.72"/>
+                                <stop offset="100%" stop-color="#FFD480" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        <ellipse cx="140" cy="222" rx="108" ry="12" fill="#0B0414" fill-opacity="0.55"/>
+                        <ellipse cx="140" cy="217" rx="102" ry="10" fill="url(#cakeGold)" fill-opacity="0.22" stroke="url(#cakeGold)" stroke-opacity="0.55" stroke-width="1.2"/>
+                        <rect x="64" y="146" width="152" height="68" rx="16" fill="url(#cakeBody)" stroke="#F5D08A" stroke-opacity="0.32" stroke-width="1.4"/>
+                        <rect x="64" y="176" width="152" height="10" fill="#DC95FF" fill-opacity="0.22"/>
+                        <path d="M64 154 C64 143 74 136 86 136 H194 C206 136 216 143 216 154 V162 C205 168 196 157 185 162 C174 167 166 157 155 163 C144 169 136 157 125 163 C114 169 106 157 95 162 C84 167 74 159 64 163 Z" fill="url(#cakeFrosting)"/>
+                        <circle cx="88" cy="196" r="2.6" fill="url(#cakeGold)"/>
+                        <circle cx="114" cy="196" r="2.6" fill="url(#cakeGold)"/>
+                        <circle cx="140" cy="196" r="3.2" fill="#DC95FF"/>
+                        <circle cx="166" cy="196" r="2.6" fill="url(#cakeGold)"/>
+                        <circle cx="192" cy="196" r="2.6" fill="url(#cakeGold)"/>
+                        <rect x="92" y="106" width="96" height="36" rx="12" fill="url(#cakeBody)" stroke="#F5D08A" stroke-opacity="0.38" stroke-width="1.2"/>
+                        <path d="M92 113 C92 105 100 100 109 100 H171 C180 100 188 105 188 113 V118 C179 123 170 115 160 119 C150 123 142 115 132 119 C122 123 114 115 104 119 C98 121 94 119 92 118 Z" fill="url(#cakeFrosting)"/>
+                        <g class="candles-group">
+                            <rect x="115" y="64" width="12" height="38" rx="4" fill="url(#cakeGold)"/>
+                            <line x1="121" y1="57" x2="121" y2="64" stroke="#FFF4D6" stroke-width="1.8" stroke-linecap="round"/>
+                            <text x="121" y="90" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="11" font-weight="700" fill="#2A1047">2</text>
+                            <rect x="153" y="64" width="12" height="38" rx="4" fill="url(#cakeGold)"/>
+                            <line x1="159" y1="57" x2="159" y2="64" stroke="#FFF4D6" stroke-width="1.8" stroke-linecap="round"/>
+                            <text x="159" y="90" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="11" font-weight="700" fill="#2A1047">3</text>
+                        </g>
+                        <g class="flames-group" id="flamesGroup">
+                            <g class="flame" id="flameLeft" style="transform-origin: 121px 56px;">
+                                <circle cx="121" cy="44" r="26" fill="url(#flameGlow)"/>
+                                <path d="M121 24 C129 36 130 48 121 56 C112 48 113 36 121 24 Z" fill="url(#flameCore)"/>
+                            </g>
+                            <g class="flame" id="flameRight" style="transform-origin: 159px 56px;">
+                                <circle cx="159" cy="44" r="26" fill="url(#flameGlow)"/>
+                                <path d="M159 24 C167 36 168 48 159 56 C150 48 151 36 159 24 Z" fill="url(#flameCore)"/>
+                            </g>
+                        </g>
+                        <g class="smoke-group" id="smokeGroup">
+                            <path class="smoke-wisp" d="M121 55 C116 42 126 30 120 14" stroke="#FFF4D6" stroke-width="2" stroke-linecap="round" fill="none"/>
+                            <path class="smoke-wisp delay" d="M159 55 C164 42 154 30 160 14" stroke="#E9D5FF" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Controles de velas (tocar/mantener o soplar al micrófono) -->
+                <div class="candle-controls" id="candleControls">
+                    <button class="btn-luxury btn-hold" id="holdBlowBtn" type="button">
+                        <span class="hold-fill" id="holdFill"></span>
+                        <span class="btn-label" id="holdLabel">Mantén presionado o toca las velas</span>
+                    </button>
+                    <button class="btn-ghost" id="micBlowBtn" type="button">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/>
+                        </svg>
+                        <span id="micBtnLabel">O soplar al micrófono</span>
+                    </button>
+                    <p class="micro-hint" id="micStatus">Toca las flamas del pastel o mantén presionado para apagarlas.</p>
+                </div>
+
+                <div class="candle-wish-reveal" id="candleWishReveal" hidden>
+                    <p class="wish-quote">«Pide un deseo, mi amor. Ojalá la vida te regale todos los que llevas en tu corazón».</p>
+                </div>
+
+                <div class="ornament-divider" aria-hidden="true"><span></span><i class="diamond"></i><span></span></div>
+
+                <!-- Cuenta regresiva → Mensaje de cumpleaños + Reloj de sus 23 años -->
+                <span class="mini-eyebrow" id="clockBannerLabel">Tu tiempo iluminando el mundo</span>
+                <div class="life-clock" id="lifeClock">
                     <div class="clock-unit"><strong id="clkYears">23</strong><span>Años</span></div>
                     <div class="clock-unit"><strong id="clkDays">0000</strong><span>Días</span></div>
                     <div class="clock-unit"><strong id="clkHours">00</strong><span>Horas</span></div>
                     <div class="clock-unit"><strong id="clkMins">00</strong><span>Min</span></div>
                     <div class="clock-unit"><strong id="clkSecs">00</strong><span>Seg</span></div>
                 </div>
-                <p class="clock-footnote" id="clockFootnote">Celebrando tu cumpleaños · 9 de diciembre de 2026</p>
+                <p class="clock-footnote" id="clockFootnote">Celebrando tus 23 años · 8 de diciembre de 2026</p>
 
-                <div class="ornament-divider" aria-hidden="true"><span></span><i class="diamond"></i><span></span></div>
-
-                <p class="mini-instruction">Toca cada sello dorado para descubrir lo que más celebro de ti en esta nueva vuelta al sol.</p>
-                <div class="seals-grid" id="sealsGrid"></div>
-
-                <div class="act-footer-nav">
-                    <button class="btn-ghost" type="button" onclick="goToAct(1)">Volver a las velas</button>
-                    <button class="btn-luxury btn-gold" type="button" onclick="goToAct(3)">
-                        Ir al cielo de linternas
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                <div class="scene-nav-footer">
+                    <button class="btn-ghost" type="button" onclick="goToScene(1)">Ver invitación</button>
+                    <button class="btn-luxury btn-gold" type="button" onclick="goToScene(3)">
+                        Entrar a tu jardín
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                     </button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ============================================================
-         ACTO III · CIELO DE LINTERNAS Y DESEOS
-         ============================================================ -->
-    <section class="act-scene" id="act-3" data-act-scene="3" aria-label="Acto III: Cielo de linternas">
-        <div class="scene-inner">
-            <div class="glass-card sky-card">
-                <span class="eyebrow">Acto III · Cielo de deseos</span>
-                <h2 class="section-heading">Linternas para tus 23</h2>
+    <!-- ================================================================
+         03 · UN JARDÍN PARA TI (FLORES LUMINOSAS + PÉTALOS SECRETOS)
+         ================================================================ -->
+    <section class="story-scene" id="scene-3" data-scene-id="3" aria-label="Un jardín de cosas que amo de ti">
+        <div class="scene-wrap">
+            <div class="glass-card">
+                <span class="eyebrow">03 · Un jardín para ti</span>
+                <h2 class="section-heading">Cosas que amo de ti</h2>
                 <p class="scene-lead">
-                    Toca el cielo para iluminar los deseos que tengo para tu nuevo año, o escribe tu propio deseo y suéltalo a volar.
+                    Cada flor de este jardín guarda una razón por la que te amo. Toca sus pétalos para descubrirlas; dos flores doradas esconden mensajes secretos.
                 </p>
 
-                <div class="lantern-stage">
-                    <canvas id="lanternCanvas" aria-label="Cielo nocturno con linternas flotantes"></canvas>
-                    <div class="lantern-hud">
-                        <span class="hud-pill" id="lanternHint">Toca una linterna o el cielo</span>
-                        <span class="hud-pill count" id="lanternCount">1 / 8 deseos</span>
-                    </div>
+                <div class="garden-status">
+                    <span class="hud-pill" id="gardenCounter">0 / 9 flores iluminadas</span>
                 </div>
 
-                <!-- Tarjeta del deseo iluminado -->
-                <div class="wish-card" id="wishCard">
-                    <span class="wish-card-eyebrow" id="wishCardTag">Deseo 01</span>
-                    <h3 class="wish-card-title" id="wishCardTitle">Cargando deseo...</h3>
-                    <p class="wish-card-text" id="wishCardText"></p>
+                <!-- Jardín interactivo de flores luminosas SVG -->
+                <div class="garden-meadow" id="gardenMeadow" role="list" aria-label="Flores luminosas"></div>
+
+                <!-- Tarjeta de razón revelada -->
+                <div class="flower-card" id="flowerCard">
+                    <span class="flower-card-tag" id="flowerCardTag">Toca una flor del jardín</span>
+                    <h3 class="flower-card-title script-sub" id="flowerCardTitle">Cada pétalo guarda algo bonito</h3>
+                    <p class="flower-card-text" id="flowerCardText">Elige cualquiera de las flores luminosas arriba para abrir su mensaje.</p>
                 </div>
 
-                <!-- Escribir su propio deseo de cumpleaños -->
-                <form class="user-wish-form" id="userWishForm" onsubmit="releasePersonalWish(event)">
-                    <input type="text" id="userWishInput" maxlength="110" placeholder="Escribe tu deseo para tus 23 años..." autocomplete="off">
-                    <button class="btn-luxury btn-small" type="submit">Soltar al cielo</button>
-                </form>
-
-                <div class="saved-wishes" id="savedWishes"></div>
-
-                <div class="act-footer-nav">
-                    <button class="btn-ghost" type="button" onclick="goToAct(2)">Acto anterior</button>
-                    <button class="btn-luxury btn-gold" type="button" onclick="goToAct(4)">
+                <div class="scene-nav-footer">
+                    <button class="btn-ghost" type="button" onclick="goToScene(2)">Anterior</button>
+                    <button class="btn-luxury btn-gold" type="button" onclick="goToScene(4)">
                         Abrir nuestro álbum
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                     </button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ============================================================
-         ACTO IV · ÁLBUM SCRAPBOOK CINEMATOGRÁFICO
-         ============================================================ -->
-    <section class="act-scene" id="act-4" data-act-scene="4" aria-label="Acto IV: Álbum de nosotros">
-        <div class="scene-inner">
-            <div class="glass-card album-card">
-                <span class="eyebrow">Acto IV · Recuerdos hechos a mano</span>
-                <h2 class="section-heading">Nuestro Álbum</h2>
+    <!-- ================================================================
+         04 · NUESTRO UNIVERSO (ÁLBUM POR CATEGORÍAS + FRAGMENTOS WHATSAPP)
+         ================================================================ -->
+    <section class="story-scene" id="scene-4" data-scene-id="4" aria-label="Nuestro pequeño universo: recuerdos juntos">
+        <div class="scene-wrap">
+            <div class="glass-card">
+                <span class="eyebrow">04 · Nuestro pequeño universo</span>
+                <h2 class="section-heading">Recuerdos juntos</h2>
                 <p class="scene-lead">
-                    Desliza las fotografías o toca cualquiera para verla en grande. Cada instante contigo es mi regalo favorito.
+                    Explora nuestras fotografías por categoría, desliza cada página o tócala para ampliarla.
                 </p>
 
-                <!-- Marco Polaroid / Scrapbook principal -->
-                <div class="scrapbook-stage" id="scrapbookStage">
+                <!-- Filtros por categoría -->
+                <div class="album-filters" id="albumFilters" role="tablist" aria-label="Categorías del álbum"></div>
+
+                <!-- Marco Scrapbook Polaroid -->
+                <div class="scrapbook-stage">
                     <div class="scrapbook-frame" id="scrapbookFrame">
                         <span class="washi-tape left" aria-hidden="true"></span>
                         <span class="washi-tape right" aria-hidden="true"></span>
-                        <div class="scrapbook-photo-wrap" id="scrapbookPhotoWrap" onclick="openAlbumLightbox()" role="button" tabindex="0" aria-label="Ampliar fotografía">
-                            <img id="scrapbookImg" src="" alt="Recuerdo de nosotros" decoding="async">
-                            <span class="zoom-badge">Toca para ampliar</span>
+                        <div class="scrapbook-photo-wrap" onclick="openAlbumLightbox()" role="button" tabindex="0" aria-label="Ampliar fotografía">
+                            <img id="scrapbookImg" src="" alt="Recuerdo juntos" decoding="async">
+                            <span class="zoom-badge">Ampliar</span>
                         </div>
                         <div class="scrapbook-meta">
-                            <span class="scrapbook-tag" id="scrapbookTag">Recuerdo 01</span>
-                            <p class="scrapbook-caption" id="scrapbookCaption"></p>
+                            <div class="scrapbook-meta-top">
+                                <span class="scrapbook-cat" id="scrapbookCat">Nuestros comienzos</span>
+                                <span class="scrapbook-date" id="scrapbookDate">2026</span>
+                            </div>
+                            <p class="scrapbook-desc" id="scrapbookDesc"></p>
+                            <p class="scrapbook-quote" id="scrapbookQuote"></p>
                         </div>
                     </div>
 
                     <div class="scrapbook-controls">
-                        <button class="circle-nav-btn" type="button" onclick="stepAlbum(-1)" aria-label="Foto anterior">
+                        <button class="circle-nav-btn" type="button" onclick="stepAlbum(-1)" aria-label="Anterior">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
                         </button>
                         <span class="scrapbook-counter" id="scrapbookCounter">01 / 14</span>
-                        <button class="circle-nav-btn" type="button" onclick="stepAlbum(1)" aria-label="Foto siguiente">
+                        <button class="circle-nav-btn" type="button" onclick="stepAlbum(1)" aria-label="Siguiente">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                         </button>
                     </div>
                 </div>
 
-                <!-- Tira de miniaturas (filmstrip) -->
-                <div class="filmstrip" id="filmstrip" role="tablist" aria-label="Miniaturas del álbum"></div>
+                <!-- Tira de miniaturas -->
+                <div class="filmstrip" id="filmstrip" role="tablist" aria-label="Miniaturas"></div>
 
-                <div class="act-footer-nav">
-                    <button class="btn-ghost" type="button" onclick="goToAct(3)">Acto anterior</button>
-                    <button class="btn-luxury btn-gold" type="button" onclick="goToAct(5)">
-                        Descubrir tu regalo
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                <div class="ornament-divider" aria-hidden="true"><span></span><i class="diamond"></i><span></span></div>
+
+                <!-- Fragmentos de mensajes de WhatsApp -->
+                <span class="mini-eyebrow">Fragmentos de nuestras pláticas</span>
+                <div class="chat-snippets" id="chatSnippets"></div>
+
+                <div class="scene-nav-footer">
+                    <button class="btn-ghost" type="button" onclick="goToScene(3)">Anterior</button>
+                    <button class="btn-luxury btn-gold" type="button" onclick="goToScene(5)">
+                        Ir a tu pequeño mundo
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                     </button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ============================================================
-         ACTO V · TU REGALO (CAJA INTERACTIVA + CARTA + CIERRE)
-         ============================================================ -->
-    <section class="act-scene" id="act-5" data-act-scene="5" aria-label="Acto V: Tu regalo de cumpleaños">
-        <div class="scene-inner">
-            <div class="glass-card finale-card">
-                <span class="eyebrow">Acto V · Para mi niña hermosa</span>
-                <h2 class="section-heading" id="finaleHeading">Un último regalo para ti</h2>
+    <!-- ================================================================
+         05 · TU PEQUEÑO MUNDO (EL RINCÓN DE SUS GUSTOS)
+         ================================================================ -->
+    <section class="story-scene" id="scene-5" data-scene-id="5" aria-label="El rincón de sus gustos">
+        <div class="scene-wrap">
+            <div class="glass-card">
+                <span class="eyebrow">05 · Tu pequeño mundo</span>
+                <h2 class="section-heading">Todo lo que te hace tú</h2>
+                <p class="scene-lead">
+                    Porque hoy no solo celebro lo nuestro: celebro tus gustos, tus pasiones y todos esos detalles que hacen que me encante quién eres.
+                </p>
 
-                <!-- Fase 1: Caja de regalo interactiva con listón -->
-                <div class="gift-stage" id="giftStage">
-                    <p class="scene-lead" id="giftWhisper">Toca la caja tres veces para desatar el listón y abrir tu carta de cumpleaños.</p>
-                    <button class="gift-box-btn" id="giftBoxBtn" type="button" onclick="tapGiftBox()" aria-label="Abrir caja de regalo">
-                        <div class="gift-glow"></div>
-                        <svg class="gift-svg" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="boxGrad" x1="0" y1="0" x2="1" y2="1">
-                                    <stop offset="0%" stop-color="#4B227C"/>
-                                    <stop offset="100%" stop-color="#220C3D"/>
-                                </linearGradient>
-                                <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="1">
-                                    <stop offset="0%" stop-color="#FFF4D6"/>
-                                    <stop offset="50%" stop-color="#F5D08A"/>
-                                    <stop offset="100%" stop-color="#DC95FF"/>
-                                </linearGradient>
-                            </defs>
-                            <!-- Tapa + moño -->
-                            <g class="gift-lid" id="giftLid">
-                                <path d="M110 68 C82 32 58 58 84 74 C94 80 104 75 110 68 Z" fill="url(#ribbonGrad)"/>
-                                <path d="M110 68 C138 32 162 58 136 74 C126 80 116 75 110 68 Z" fill="url(#ribbonGrad)"/>
-                                <circle cx="110" cy="70" r="8" fill="#FFF8E7"/>
-                                <rect x="36" y="72" width="148" height="30" rx="8" fill="url(#boxGrad)" stroke="#F5D08A" stroke-opacity="0.55" stroke-width="1.5"/>
-                                <rect x="98" y="72" width="24" height="30" fill="url(#ribbonGrad)"/>
-                            </g>
-                            <!-- Cuerpo de la caja -->
-                            <rect x="46" y="102" width="128" height="92" rx="10" fill="url(#boxGrad)" stroke="#DC95FF" stroke-opacity="0.4" stroke-width="1.4"/>
-                            <rect x="98" y="102" width="24" height="92" fill="url(#ribbonGrad)"/>
-                            <rect x="46" y="140" width="128" height="16" fill="url(#ribbonGrad)" fill-opacity="0.85"/>
-                        </svg>
-                    </button>
-                    <div class="gift-dots" id="giftDots" aria-hidden="true">
-                        <span></span><span></span><span></span>
+                <div class="world-grid">
+                    <!-- 1. Rincón gatuno -->
+                    <div class="world-card">
+                        <span class="world-eyebrow">Rincón gatuno</span>
+                        <h3 class="world-title">Tres gatitos con mensajes escondidos</h3>
+                        <p class="world-sub">Toca a cada gatito para descubrir qué te quiere decir.</p>
+                        <div class="cats-row" id="catsRow"></div>
+                        <p class="world-note" id="catNote">Toca alguno de los gatitos de arriba.</p>
+                    </div>
+
+                    <!-- 2. Su mundo de patines -->
+                    <div class="world-card">
+                        <span class="world-eyebrow">Sobre ruedas</span>
+                        <h3 class="world-title">Tu mundo de patines</h3>
+                        <div class="skate-stage" id="skateStage" onclick="spinSkates()" role="button" tabindex="0" aria-label="Tocar patín lavanda">
+                            <svg class="skate-svg" viewBox="0 0 220 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="skateBoot" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#E9D5FF"/>
+                                        <stop offset="55%" stop-color="#C084FC"/>
+                                        <stop offset="100%" stop-color="#7E3AF2"/>
+                                    </linearGradient>
+                                    <linearGradient id="skateGold" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#FFF4D6"/>
+                                        <stop offset="100%" stop-color="#D49B4B"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- Bota del patín -->
+                                <path d="M56 26 H102 L108 76 C126 84 156 86 170 100 C176 107 174 118 164 118 H52 C46 118 44 112 46 105 L56 26 Z" fill="url(#skateBoot)" stroke="#FFF8E7" stroke-opacity="0.6" stroke-width="1.6"/>
+                                <!-- Agujetas -->
+                                <line x1="102" y1="42" x2="90" y2="45" stroke="#FFF8E7" stroke-width="2.2" stroke-linecap="round"/>
+                                <line x1="104" y1="54" x2="92" y2="57" stroke="#FFF8E7" stroke-width="2.2" stroke-linecap="round"/>
+                                <line x1="107" y1="66" x2="95" y2="69" stroke="#FFF8E7" stroke-width="2.2" stroke-linecap="round"/>
+                                <!-- Placa base -->
+                                <rect x="52" y="118" width="112" height="9" rx="4.5" fill="url(#skateGold)"/>
+                                <!-- Freno delantero -->
+                                <rect x="164" y="121" width="14" height="16" rx="5" fill="#FFBEFB"/>
+                                <!-- Ruedas giratorias -->
+                                <g class="skate-wheel" style="transform-origin: 72px 142px;">
+                                    <circle cx="72" cy="142" r="16" fill="#2A1047" stroke="url(#skateGold)" stroke-width="3.5"/>
+                                    <circle cx="72" cy="142" r="5" fill="#FFF4D6"/>
+                                    <line x1="72" y1="128" x2="72" y2="156" stroke="#DC95FF" stroke-width="1.5" opacity="0.65"/>
+                                    <line x1="58" y1="142" x2="86" y2="142" stroke="#DC95FF" stroke-width="1.5" opacity="0.65"/>
+                                </g>
+                                <g class="skate-wheel" style="transform-origin: 142px 142px;">
+                                    <circle cx="142" cy="142" r="16" fill="#2A1047" stroke="url(#skateGold)" stroke-width="3.5"/>
+                                    <circle cx="142" cy="142" r="5" fill="#FFF4D6"/>
+                                    <line x1="142" y1="128" x2="142" y2="156" stroke="#DC95FF" stroke-width="1.5" opacity="0.65"/>
+                                    <line x1="128" y1="142" x2="156" y2="142" stroke="#DC95FF" stroke-width="1.5" opacity="0.65"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <p class="world-note" id="skateNote">Toca el patín para hacerlo rodar.</p>
+                    </div>
+
+                    <!-- 3. Su rincón dulce -->
+                    <div class="world-card">
+                        <span class="world-eyebrow">Cafetería virtual</span>
+                        <h3 class="world-title">Tu rincón dulce</h3>
+                        <p class="world-sub">¿Qué se te antoja hoy en tus 23?</p>
+                        <div class="sweets-row" id="sweetsRow"></div>
+                        <p class="world-note" id="sweetNote">Elige un antojo para abrir su tarjeta.</p>
+                    </div>
+
+                    <!-- 4. Cocinar contigo -->
+                    <div class="world-card recipe-card">
+                        <span class="world-eyebrow">Cocinar contigo</span>
+                        <h3 class="world-title">Receta para una tarde juntos</h3>
+                        <ul class="recipe-list" id="recipeList"></ul>
+                        <p class="recipe-foot">Preparación: música suave de fondo, cero prisas y muchos abrazos entre cada paso.</p>
                     </div>
                 </div>
 
-                <!-- Fase 2: Carta de cumpleaños revelada -->
-                <div class="letter-reveal" id="letterReveal" hidden>
-                    <article class="parchment-letter" id="birthdayLetter"></article>
+                <!-- 5. Guiño sutil a One Piece & aventura -->
+                <button class="onepiece-bar" id="onePieceBtn" type="button" onclick="triggerOnePieceNote()">
+                    <span class="compass-icon" id="compassIcon" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"/>
+                            <polygon points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5" fill="currentColor" fill-opacity="0.35"/>
+                        </svg>
+                    </span>
+                    <span class="onepiece-text">
+                        <strong id="onePieceTitle">Log Pose hacia tus 23</strong>
+                        <small id="onePieceBody">Toca la brújula para descubrir una pequeña referencia pensada solo para ti.</small>
+                    </span>
+                </button>
 
-                    <!-- Espacio dedicado a la canción especial de cumpleaños -->
-                    <div class="birthday-song-card" id="birthdaySongCard">
+                <div class="scene-nav-footer">
+                    <button class="btn-ghost" type="button" onclick="goToScene(4)">Anterior</button>
+                    <button class="btn-luxury btn-gold" type="button" onclick="goToScene(6)">
+                        Abrir tu carta
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================
+         06 · UNA CARTA PARA TI (SELLO DE CERA + APARICIÓN PROGRESIVA + FOTO)
+         ================================================================ -->
+    <section class="story-scene" id="scene-6" data-scene-id="6" aria-label="Una carta para ti">
+        <div class="scene-wrap">
+            <div class="glass-card">
+                <span class="eyebrow">06 · Una carta que se escribe para ti</span>
+                <h2 class="section-heading">Palabras para tus 23</h2>
+
+                <!-- Carta cerrada con sello -->
+                <div class="sealed-letter-stage" id="sealedLetterStage">
+                    <p class="scene-lead">Toca el sello de cera para desplegar la carta y dejar que aparezca poco a poco.</p>
+                    <button class="wax-letter-card" type="button" onclick="unsealBirthdayLetter()" aria-label="Romper sello de cera y leer carta">
+                        <span class="wax-letter-to">Para:</span>
+                        <span class="wax-letter-name script-accent">Corazón</span>
+                        <span class="wax-seal large"><span>23</span></span>
+                        <span class="wax-letter-hint">Toca el sello para abrir</span>
+                    </button>
+                </div>
+
+                <!-- Carta abierta con foto + texto progresivo -->
+                <div class="open-letter-stage" id="openLetterStage" hidden>
+                    <div class="letter-photo-frame">
+                        <img id="letterCompanionPhoto" src="assets/img/recuerdo-14.jpeg" alt="Nosotros" loading="lazy">
+                        <span class="letter-photo-label">8 de diciembre · 23 años</span>
+                    </div>
+
+                    <article class="parchment-letter" id="progressiveLetter">
+                        <h3 id="letterHeading"></h3>
+                        <div class="letter-body-flow" id="letterBodyFlow"></div>
+                        <div class="letter-sign" id="letterSign" hidden></div>
+                    </article>
+
+                    <button class="btn-ghost" id="showAllLetterBtn" type="button" onclick="revealAllLetterNow()">
+                        Mostrar carta completa
+                    </button>
+
+                    <blockquote class="letter-closing-quote" id="letterClosingQuote" hidden>
+                        «Si pudiera volver a elegir un lugar bonito en el mundo, volvería a elegir coincidir contigo».
+                    </blockquote>
+
+                    <!-- Espacio reservado para la canción especial de cumpleaños -->
+                    <div class="birthday-song-card">
                         <div>
-                            <span class="song-card-eyebrow">Banda sonora de hoy</span>
-                            <p class="song-card-title" id="birthdaySongTitle">Canción especial para tus 23</p>
+                            <span class="song-card-eyebrow">Música para este momento</span>
+                            <p class="song-card-title" id="birthdaySongTitle">Arrullo de Estrellas · Zoé</p>
                         </div>
                         <button class="btn-luxury btn-small" type="button" onclick="playBirthdaySpecial()">
                             Escuchar ahora
                         </button>
                     </div>
+                </div>
+
+                <div class="scene-nav-footer">
+                    <button class="btn-ghost" type="button" onclick="goToScene(5)">Anterior</button>
+                    <button class="btn-luxury btn-gold" type="button" onclick="goToScene(7)">
+                        Abrir tres sorpresas
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================
+         07 · TRES PEQUEÑAS SORPRESAS (3 REGALOS VIRTUALES INDIVIDUALES)
+         ================================================================ -->
+    <section class="story-scene" id="scene-7" data-scene-id="7" aria-label="Tres pequeñas sorpresas">
+        <div class="scene-wrap">
+            <div class="glass-card">
+                <span class="eyebrow">07 · Cajita de sorpresas</span>
+                <h2 class="section-heading">Tres regalos para ti</h2>
+                <p class="scene-lead">
+                    Abre cada regalo uno por uno: guardan una razón especial, un recuerdo secreto y una promesa para tus 23 años.
+                </p>
+
+                <div class="gifts-trio" id="giftsTrio"></div>
+
+                <div class="scene-nav-footer">
+                    <button class="btn-ghost" type="button" onclick="goToScene(6)">Anterior</button>
+                    <button class="btn-luxury btn-gold" type="button" onclick="goToScene(8)">
+                        Ir al gran final
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================
+         08 · UN DESEO PARA TI (CIELO DE LINTERNAS + ESTRELLA FUGAZ + GRAN FINAL)
+         ================================================================ -->
+    <section class="story-scene" id="scene-8" data-scene-id="8" aria-label="El gran final: un deseo para su nuevo año">
+        <div class="scene-wrap">
+            <div class="glass-card finale-sky-card">
+                <span class="eyebrow">08 · El gran final</span>
+                <h2 class="section-heading">Un deseo para tu nuevo año</h2>
+                <p class="finale-whisper">«Antes de terminar, quiero pedirte algo…»</p>
+
+                <!-- Cielo nocturno con linternas flotantes y estrella fugaz -->
+                <div class="lantern-stage">
+                    <canvas id="lanternCanvas" aria-label="Cielo nocturno con estrella fugaz y linternas"></canvas>
+                    <div class="lantern-hud">
+                        <span class="hud-pill" id="lanternHint">Toca el cielo para soltar linternas</span>
+                        <span class="hud-pill count" id="lanternCount">Cielo de tus 23</span>
+                    </div>
+                </div>
+
+                <!-- Botón principal del Gran Final (lanza estrella fugaz + despliega mensaje final) -->
+                <div class="wish-trigger-wrap" id="wishTriggerWrap">
+                    <button class="btn-luxury btn-gold btn-finale-wish" type="button" onclick="makeFinalWish()">
+                        Pedir un deseo
+                    </button>
+                </div>
+
+                <!-- Mensaje final revelado tras la estrella fugaz -->
+                <div class="final-message-card" id="finalMessageCard" hidden>
+                    <div id="finalMessageBody"></div>
+                    <p class="final-signature script-accent">Feliz cumpleaños, Corazón.</p>
+                    <p class="final-love">Te amo muchísimo.</p>
+
+                    <div class="ornament-divider" aria-hidden="true"><span></span><i class="diamond"></i><span></span></div>
+
+                    <!-- También conserva la posibilidad de escribir su propio deseo en una linterna -->
+                    <form class="user-wish-form" onsubmit="releasePersonalWish(event)">
+                        <input type="text" id="userWishInput" maxlength="110" placeholder="Si quieres, escribe aquí tu deseo para soltarlo en una linterna..." autocomplete="off">
+                        <button class="btn-luxury btn-small" type="submit">Soltar linterna</button>
+                    </form>
+                    <div class="saved-wishes" id="savedWishes"></div>
 
                     <div class="finale-actions">
                         <a class="btn-luxury btn-gold" id="waFinaleBtn" href="#" target="_blank" rel="noopener">
                             Mandar un abrazo por WhatsApp
                         </a>
-                        <button class="btn-ghost" type="button" onclick="triggerGoldConfetti()">
-                            Más destellos
+                        <button class="btn-ghost" type="button" onclick="launchShootingStar()">
+                            Ver otra estrella fugaz
                         </button>
-                        <button class="btn-ghost" type="button" onclick="restartStory()">
-                            Volver a encender las velas
+                        <button class="btn-ghost" type="button" onclick="restartUniverse()">
+                            Volver al inicio
                         </button>
                     </div>
                 </div>
@@ -417,13 +586,13 @@
 
 </main>
 
-<!-- Dock inferior: Reproductor de música elegante + Playlist desplegable -->
+<!-- Dock inferior de música + Playlist desplegable (oculto hasta abrir la invitación) -->
 <div class="music-dock" id="musicDock" role="region" aria-label="Reproductor de música">
     <div class="playlist-drawer" id="playlistDrawer" aria-hidden="true">
         <div class="playlist-header">
             <div>
                 <span class="playlist-header-title">Nuestra música</span>
-                <span class="playlist-header-count" id="playlistCount">9 canciones</span>
+                <span class="playlist-header-count" id="playlistCount">7 canciones</span>
             </div>
             <button class="playlist-close" type="button" onclick="togglePlaylistDrawer(false)" aria-label="Cerrar lista">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -433,29 +602,29 @@
     </div>
 
     <div class="music-bar">
-        <button class="bar-btn primary" id="barPlayBtn" type="button" onclick="togglePlayPause()" aria-label="Reproducir o pausar música">
+        <button class="bar-btn primary" id="barPlayBtn" type="button" onclick="togglePlayPause()" aria-label="Reproducir o pausar">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
         </button>
-        <div class="bar-info" onclick="togglePlaylistDrawer()" title="Abrir lista de canciones">
+        <div class="bar-info" onclick="togglePlaylistDrawer()" title="Elegir canción">
             <div class="bar-top">
                 <span class="bar-title" id="barTrackTitle">Nuestra melodía</span>
-                <span class="bar-sub" id="barTrackSub">Apaga las velas o toca aquí</span>
+                <span class="bar-sub" id="barTrackSub">Toca para elegir</span>
             </div>
             <div class="bar-progress" id="barProgressTrack" onclick="seekAudio(event)">
                 <div class="bar-progress-fill" id="barProgressFill"></div>
             </div>
         </div>
         <div class="mini-eq" id="barEq" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-        <button class="bar-btn secondary" type="button" onclick="nextTrack()" aria-label="Siguiente canción" title="Siguiente canción">
+        <button class="bar-btn secondary" type="button" onclick="nextTrack()" aria-label="Siguiente canción">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5,4 15,12 5,20"/><rect x="17" y="4" width="2.4" height="16" rx="1"/></svg>
         </button>
-        <button class="bar-btn secondary playlist-toggle" type="button" onclick="togglePlaylistDrawer()" aria-label="Ver lista de canciones" title="Lista de canciones">
+        <button class="bar-btn secondary playlist-toggle" type="button" onclick="togglePlaylistDrawer()" aria-label="Ver lista de canciones">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
         </button>
     </div>
 </div>
 
-<!-- Lightbox pantalla completa para el Álbum -->
+<!-- Lightbox pantalla completa -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografía ampliada">
     <button class="lightbox-close" type="button" onclick="closeAlbumLightbox()" aria-label="Cerrar">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>

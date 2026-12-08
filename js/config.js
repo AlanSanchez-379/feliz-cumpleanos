@@ -1,25 +1,20 @@
 /* =========================================================================
-   CONFIGURACIÓN PERSONALIZABLE · FELIZ CUMPLEAÑOS, CORAZÓN (23 AÑOS)
-   Edita aquí cualquier texto, fecha, canción, deseo o foto sin tocar app.js
+   CONFIGURACIÓN EDITABLE · UN UNIVERSO PARA TI, CORAZÓN (23 AÑOS)
+   Modifica aquí textos, fotos, fragmentos de chat, gustos, carta o canciones.
    ========================================================================= */
 
 window.BIRTHDAY_CONFIG = {
     recipient: 'Corazón',
     age: 23,
-    // Nacimiento: 9 de diciembre de 2003 (cumple 23 el 9 de diciembre de 2026)
-    birthDateISO: '2003-12-09T00:00:00',
-    celebrationDateISO: '2026-12-09T00:00:00',
+    birthDateISO: '2003-12-08T00:00:00',
+    celebrationDateISO: '2026-12-08T00:00:00',
 
     // WhatsApp directo para el abrazo final (México +52)
     whatsappPhone: '524771131587',
-    whatsappFinalMessage: 'Hola mi niño, acabo de terminar de ver mi regalo de cumpleaños de 23 años. Te amo muchísimo.',
+    whatsappFinalMessage: 'Hola mi niño, acabo de recorrer todo mi universo de cumpleaños de 23 años. Te amo muchísimo.',
 
-    // =====================================================================
-    // CANCIÓN ESPECIAL DE CUMPLEAÑOS (espacio reservado)
-    // Cuando descargues tu canción especial, guárdala como:
-    //   assets/audio/cumpleanos.m4a
-    // y cambia enabled: true (con el título y artista que quieras).
-    // =====================================================================
+    // Espacio reservado para la canción especial de cumpleaños
+    // Cuando la agregues en assets/audio/cumpleanos.m4a cambia enabled: true
     birthdaySpecialSong: {
         enabled: false,
         id: 'cumpleanos',
@@ -30,79 +25,130 @@ window.BIRTHDAY_CONFIG = {
         volume: 0.95
     },
 
-    // Playlist principal optimizada (.m4a nativo para iPhone Safari)
+    // Playlist optimizada (.m4a nativo para iPhone Safari)
     playlist: [
         { id: 'bg', title: 'Nuestra melodía', artist: 'Apocalypse', src: 'assets/audio/apocalypse.m4a', startAt: 0.5, volume: 0.55 },
-        { id: 'love', title: 'Nuestra canción', artist: 'Especial para ti', src: 'assets/audio/amor.m4a', startAt: 0, volume: 0.92 },
         { id: 'arrullo', title: 'Arrullo de Estrellas', artist: 'Zoé', src: 'assets/audio/arrullo-de-estrellas.m4a', startAt: 0, volume: 0.88 },
         { id: 'vivo', title: 'Vivo', artist: 'Gustavo Cerati', src: 'assets/audio/vivo.m4a', startAt: 0, volume: 0.88 },
         { id: 'tepara3', title: 'Té Para 3 (MTV Unplugged)', artist: 'Soda Stereo', src: 'assets/audio/te-para-3.m4a', startAt: 0, volume: 0.88 },
         { id: 'curiosidad', title: 'La Curiosidad', artist: 'Ivan Cornejo', src: 'assets/audio/la-curiosidad.m4a', startAt: 0, volume: 0.88 },
         { id: 'hastalamuerte', title: 'Hasta la Muerte', artist: 'Eslabon Armado, Ivan Cornejo', src: 'assets/audio/hasta-la-muerte.m4a', startAt: 0, volume: 0.88 },
-        { id: 'yebba', title: "Yebba's Heartbreak", artist: 'Drake', src: 'assets/audio/yebbas-heartbreak.m4a', startAt: 0, volume: 0.88 },
         { id: 'pharsyde', title: 'Pharsyde', artist: 'A$AP Rocky', src: 'assets/audio/pharsyde.m4a', startAt: 0, volume: 0.88 }
     ],
 
-    // Acto II · 3 sellos dorados que celebran quién es ella
-    seals: [
+    // 03 · Jardín de flores luminosas (7 razones principales + 2 pétalos secretos)
+    garden: [
+        { label: 'Sonrisa', title: 'Tu manera de sonreír', text: 'Me encanta tu manera de sonreír; tiene ese efecto inmediato de hacer que cualquier día pesado se sienta mucho más ligero.' },
+        { label: 'Ocurrencias', title: 'Tus ocurrencias', text: 'Amo tus ocurrencias y cómo puedes hacerme reír incluso cuando menos me lo espero.' },
+        { label: 'Pasión', title: 'Cuando hablas de lo que amas', text: 'Me encanta escucharte hablar de las cosas que te emocionan y ver cómo te brillan los ojos cuando cuentas algo que disfrutas.' },
+        { label: 'Esencia', title: 'Tu manera de ser', text: 'Admiro tu manera de ser: tu fuerza, tu sensibilidad, tu forma de ver la vida y lo valiosa que eres.' },
+        { label: 'Sencillez', title: 'Lo cotidiano contigo', text: 'Me gusta compartir contigo hasta los momentos más sencillos, porque a tu lado no hace falta un gran plan para pasarla increíble.' },
+        { label: 'Planes', title: 'Cocinar y planear juntos', text: 'Me encanta cuando cocinamos o hacemos planes juntos, inventando pequeñas tradiciones que ya se sienten solo nuestras.' },
+        { label: 'Detalles', title: 'Que seas tú', text: 'Amo que seas tú, incluso en esos pequeños detalles que quizá no notas pero que a mí me enamoran todos los días.' },
+        { label: 'Pétalo secreto I', secret: true, title: 'Mensaje secreto de pétalo dorado', text: 'A veces me quedo mirándote en silencio solo pensando en la enorme suerte que tuve de que nuestros caminos coincidieran desde agosto de 2025.' },
+        { label: 'Pétalo secreto II', secret: true, title: 'Otro secreto para tus 23', text: 'Guarda esto siempre contigo: no necesitas ser perfecta para ser la persona más especial en mi mundo.' }
+    ],
+
+    // 04 · Categorías y fotografías del Álbum Scrapbook
+    albumCategories: [
+        'Todas',
+        'Nuestros comienzos',
+        'Nuestras aventuras',
+        'Mis fotos favoritas',
+        'Momentos random',
+        'Lo cotidiano contigo'
+    ],
+    album: [
+        { src: 'assets/img/recuerdo-01.jpeg', category: 'Nuestros comienzos', date: 'Mayo – Junio 2026', desc: 'El principio de esta etapa juntos', quote: 'Donde la paciencia y la distancia se convirtieron en abrazos reales.' },
+        { src: 'assets/img/recuerdo-02.jpeg', category: 'Lo cotidiano contigo', date: 'Junio 2026', desc: 'Coincidir en un día normal', quote: 'Contigo hasta las tardes sencillas terminan siendo mis favoritas.' },
+        { src: 'assets/img/recuerdo-03.jpeg', category: 'Mis fotos favoritas', date: 'Verano 2026', desc: 'Esa sonrisa que guardo siempre', quote: 'Una de las razones por las que hoy celebro tanto tus 23 años.' },
+        { src: 'assets/img/recuerdo-04.jpeg', category: 'Nuestras aventuras', date: 'Julio 2026', desc: 'Saliendo a explorar juntos', quote: 'Cada salida contigo suma un recuerdo que no cambiaría por nada.' },
+        { src: 'assets/img/recuerdo-05.jpeg', category: 'Mis fotos favoritas', date: 'Agosto 2026', desc: 'Cerquita de ti', quote: 'Mi lugar seguro siempre termina estando justo a tu lado.' },
+        { src: 'assets/img/recuerdo-06.jpeg', category: 'Momentos random', date: 'Agosto 2026', desc: 'Risas espontáneas sin filtro', quote: 'Amo que contigo siempre haya una ocurrencia nueva para reírnos.' },
+        { src: 'assets/img/recuerdo-07.jpeg', category: 'Nuestras aventuras', date: 'Septiembre 2026', desc: 'Más experiencias, más nosotros', quote: 'Construyendo nuestra propia colección de historias y fotografías.' },
+        { src: 'assets/img/recuerdo-08.jpeg', category: 'Mis fotos favoritas', date: 'Septiembre 2026', desc: 'Tu luz propia', quote: 'Me encanta cómo haces que cualquier momento se sienta más cálido.' },
+        { src: 'assets/img/recuerdo-09.jpeg', category: 'Nuestras aventuras', date: 'Octubre 2026', desc: 'Planes y disfraces', quote: 'Desde imaginar viajes hasta disfrutar cada plan que armamos juntos.' },
+        { src: 'assets/img/recuerdo-10.jpeg', category: 'Lo cotidiano contigo', date: 'Octubre 2026', desc: 'Tardes tranquilas', quote: 'Pláticas largas, antojos y esa calma bonita de estar contigo.' },
+        { src: 'assets/img/recuerdo-11.jpeg', category: 'Momentos random', date: 'Noviembre 2026', desc: 'Complicidad de la nuestra', quote: 'Las bromas y pequeños momentos que solo tú y yo entendemos.' },
+        { src: 'assets/img/recuerdo-12.jpeg', category: 'Nuestros comienzos', date: 'Noviembre 2026', desc: 'Seis meses eligiéndonos', quote: 'Siempre del mismo lado, aprendiendo y cuidándonos el corazón.' },
+        { src: 'assets/img/recuerdo-13.jpeg', category: 'Lo cotidiano contigo', date: 'Noviembre 2026', desc: 'Pequeños detalles que se quedan', quote: 'Lo más sencillo contigo siempre merece una fotografía.' },
+        { src: 'assets/img/recuerdo-14.jpeg', category: 'Mis fotos favoritas', date: '8 de diciembre 2026', desc: 'Celebrando tus 23 años', quote: 'Y apenas vamos por el principio de todas las fotos que nos faltan.' }
+    ],
+
+    // Fragmentos estilo WhatsApp (edita aquí con frases reales de su chat si quieres)
+    chatSnippets: [
+        { from: 'me', text: '¿Vamos por un chocolatito a Mati Mati o armamos plan tranquilo hoy?', time: 'Recuerdo nuestro' },
+        { from: 'her', text: 'Contigo cualquier plan está bonito, hasta solo vernos un ratito.', time: 'Nuestras pláticas' },
+        { from: 'me', text: 'Gracias por hacer que mis días se sientan tan bonitos, mi niña hermosa.', time: 'Siempre' }
+    ],
+
+    // 05 · Tu pequeño mundo (gustos de ella)
+    cats: [
+        { name: 'Michi Lila', color: '#DC95FF', msg: 'Miau oficial de cumpleaños: dice este gatito que hoy mereces doble dosis de apapachos y cero pendientes.' },
+        { name: 'Michi Crema', color: '#FFF4D6', msg: 'Secreto gatuno: cada vez que sonríes, alguien por aquí se enamora otro poquito más de ti.' },
+        { name: 'Michi Dorado', color: '#F5D08A', msg: 'Deseo felino para tus 23: siestas ricas, abrazos largos y muchos días tranquilos y bonitos.' }
+    ],
+    skateMessages: [
+        'Me encanta verte disfrutar sobre tus patines, libre, feliz y con esa energía tan tuya.',
+        'Promesa pendiente: más salidas a verte patinar, echar porras y luego ir por algo rico.'
+    ],
+    sweets: [
+        { label: 'Fresas con chocolate', msg: 'Fresas cubiertas de chocolate y una tarde larga para consentirte como te mereces en tus 23.' },
+        { label: 'Chocolatito Mati Mati', msg: 'Un chocolatito calientito de esos que nos recuerdan nuestros primeros planes juntos.' },
+        { label: 'Postre de cumpleaños', msg: 'Hoy las calorías no cuentan: tú eliges el postre, la nieve o el cafecito que más se te antoje.' }
+    ],
+    recipe: [
+        '1 tarde sin prisas y muchas ganas de reírnos juntos.',
+        'Tu música favorita sonando bajito en la cocina.',
+        'Algo rico para preparar en equipo (y probar antes de tiempo).',
+        '1 toque de chocolate o postre para cerrar con broche de oro.',
+        'Abrazos ilimitados mientras cocinamos.'
+    ],
+    onePieceNotes: [
+        { title: 'Hacia nuestro propio Grand Line', body: 'Como en One Piece: el verdadero tesoro no es solo el destino, sino disfrutar cada isla y aventura con la persona correcta a bordo.' },
+        { title: 'Tripulación de dos', body: 'Sin importar qué tan lejos esté la siguiente aventura —o el próximo viaje—, quiero seguir navegando contigo en tus 23.' }
+    ],
+
+    // 06 · Carta de cumpleaños (aparición progresiva)
+    letter: {
+        title: 'Para mi niña hermosa · 23 Años',
+        paragraphs: [
+            '<strong>¡Feliz cumpleaños, mi amor!</strong>',
+            'Hoy celebramos 23 años desde el día en que llegaste al mundo para hacerlo más bonito. Quise regalarte este pequeño universo porque mereces un detalle que te recuerde, en cada rincón, cuánto te observo, te admiro y te quiero.',
+            'Me llena de orgullo la mujer que eres: valiente, inteligente, sensible, capaz de lograr cosas enormes —como haber vivido tu aventura estudiando en Francia— y al mismo tiempo conservar esa dulzura y esas ocurrencias que iluminan mis días.',
+            'Gracias por dejarme ser parte de tus 23, por tu confianza, por cada plática, por tus abrazos, por nuestras tardes sencillas y por enseñarme lo bonito que es caminar del mismo lado.',
+            'Deseo que esta nueva vuelta al sol te regale salud, calma, metas cumplidas, tardes sobre ruedas, cafés ricos, canciones que te ericen la piel y motivos nuevos para sonreír todos los días.',
+            '<strong>Felices 23 años, Corazón. Qué suerte la mía poder celebrarte hoy.</strong>'
+        ],
+        signature: 'Con todo mi amor,<br>Tu niño.'
+    },
+
+    // 07 · Tres pequeñas sorpresas (Regalo 1, 2 y 3)
+    surprises: [
         {
-            num: '01',
-            title: 'Tu luz propia',
-            body: 'Tienes una forma de iluminar los lugares a los que llegas sin siquiera intentarlo. Me encanta ver cómo brillas cuando hablas de lo que te apasiona.'
+            num: 'Regalo 01',
+            title: 'Una razón especial',
+            hint: 'Toca para abrir algo que admiro de ti',
+            body: 'Admiro profundamente tu fortaleza y tu corazón: cómo persigues tus metas con determinación sin perder nunca la calidez ni la forma tan bonita en que quieres a quienes te rodean.'
         },
         {
-            num: '02',
-            title: 'Tu fuerza y corazón',
-            body: 'Admiro la mujer valiente, capaz y sensible que eres. Lo que ya has construido —incluso lejos de casa— y todo lo que viene para tus 23 años.'
+            num: 'Regalo 02',
+            title: 'Un mensaje secreto',
+            hint: 'Toca para abrir un recuerdo que me hace sonreír',
+            body: 'Me saca una sonrisa enorme recordar lo natural que se sintió volver a vernos de cerca después de tanta espera: desde nuestras vueltas espontáneas, Halloween y las partidas de Roblox, hasta esas pláticas donde se nos va la hora.'
         },
         {
-            num: '03',
-            title: 'La magia de coincidir',
-            body: 'Qué fortuna la mía poder celebrar tu cumpleaños a tu lado, abrazarte hoy y acompañarte mientras cumples cada sueño que guardas.'
+            num: 'Regalo 03',
+            title: 'Una promesa juntos',
+            hint: 'Toca para abrir una experiencia por vivir',
+            body: 'Para tus 23 te prometo seguir sumando experiencias juntos: ese viaje soñado a CDMX, más cenas cocinadas en equipo, nuevas fotos para llenar este álbum y mil momentos más para celebrar tu vida.'
         }
     ],
 
-    // Acto III · Deseos tuyos que suben en linternas al cielo
-    wishes: [
-        { tag: 'Deseo 01 · Calma', title: 'Que nunca te falte paz', text: 'Que en tus 23 años siempre encuentres calma en medio del ruido y un abrazo seguro al final del día.' },
-        { tag: 'Deseo 02 · Metas', title: 'Que cumplas tus sueños', text: 'Que cada proyecto, idea y meta que traes en mente tome forma y te llene de orgullo.' },
-        { tag: 'Deseo 03 · Alegría', title: 'Motivos diarios para sonreír', text: 'Que nunca falten las risas espontáneas, las pláticas largas y los días que se sienten ligeros.' },
-        { tag: 'Deseo 04 · Aventura', title: 'Nuevos lugares por descubrir', text: 'Que este nuevo año te regale viajes, fotografías nuevas y recuerdos que nos hagan sonreír al mirarlos.' },
-        { tag: 'Deseo 05 · Amor propio', title: 'Que siempre reconozcas lo que vales', text: 'Que jamás olvides lo increíble, inteligente y hermosa que eres, por dentro y por fuera.' },
-        { tag: 'Deseo 06 · Salud', title: 'Días llenos de energía bonita', text: 'Que tengas salud, descanso, momentos para consentirte y rodearte de gente que te quiera bonito.' },
-        { tag: 'Deseo 07 · Magia', title: 'Sorpresas inesperadas', text: 'Que la vida te sorprenda con noticias buenas, pequeños milagros cotidianos y motivos para celebrar.' },
-        { tag: 'Deseo 08 · Nosotros', title: 'Seguir celebrándote muchos años más', text: 'Que este sea solo uno de muchos cumpleaños en los que pueda mirarte y decirte lo feliz que me hace tenerte en mi vida.' }
-    ],
-
-    // Acto IV · Álbum Scrapbook (fotografías reales en assets/img/)
-    album: [
-        { src: 'assets/img/recuerdo-01.jpeg', tag: 'Capítulo I', caption: 'Una de las razones por las que hoy celebro tanto tu vida.' },
-        { src: 'assets/img/recuerdo-02.jpeg', tag: 'Instante', caption: 'Contigo hasta los días normales se vuelven favoritos.' },
-        { src: 'assets/img/recuerdo-03.jpeg', tag: 'Sonrisas', caption: 'Esa sonrisa que me arregla cualquier tarde.' },
-        { src: 'assets/img/recuerdo-04.jpeg', tag: 'Complicidad', caption: 'Pequeñas aventuras que solo nosotros entendemos.' },
-        { src: 'assets/img/recuerdo-05.jpeg', tag: 'Cercanía', caption: 'Mi lugar favorito siempre termina siendo a tu lado.' },
-        { src: 'assets/img/recuerdo-06.jpeg', tag: 'Recuerdo', caption: 'Momentos que guardo como un tesoro.' },
-        { src: 'assets/img/recuerdo-07.jpeg', tag: 'Nosotros', caption: 'Qué bonito ha sido caminar contigo este año.' },
-        { src: 'assets/img/recuerdo-08.jpeg', tag: 'Luz', caption: 'Tu esencia hace que todo se sienta más cálido.' },
-        { src: 'assets/img/recuerdo-09.jpeg', tag: 'Aventura', caption: 'Por todas las salidas y planes que aún nos esperan.' },
-        { src: 'assets/img/recuerdo-10.jpeg', tag: 'Detalle', caption: 'Cada foto contigo cuenta una pequeña historia.' },
-        { src: 'assets/img/recuerdo-11.jpeg', tag: 'Alegría', caption: 'Celebrarte hoy es celebrar todo lo bonito que eres.' },
-        { src: 'assets/img/recuerdo-12.jpeg', tag: 'Equipo', caption: 'Siempre del mismo lado, cuidándonos el corazón.' },
-        { src: 'assets/img/recuerdo-13.jpeg', tag: '23 Años', caption: 'Que esta nueva vuelta al sol te abrace bonito.' },
-        { src: 'assets/img/recuerdo-14.jpeg', tag: 'Siempre tú', caption: 'Feliz cumpleaños, mi niña hermosa.' }
-    ],
-
-    // Acto V · Carta de cumpleaños (puedes editar libremente cualquier párrafo)
-    letter: {
-        title: 'Feliz cumpleaños número 23, Corazón',
-        paragraphs: [
-            '<strong>¡Feliz cumpleaños, mi niña hermosa!</strong>',
-            'Hoy es tu día, el día en que celebramos que hace 23 años llegaste al mundo para hacerlo un lugar mucho más bonito. Quise prepararte este pequeño universo porque mereces sentirte celebrada, consentida y recordada de una manera especial desde el primer momento.',
-            'Admiro muchísimo la mujer en la que te has convertido: tu fuerza, tu sensibilidad, tus sueños, tu forma de ver la vida y esa luz tan tuya que se nota en cada detalle. Me llena de orgullo verte crecer, luchar por tus metas y conservar ese corazón tan bonito que tienes.',
-            'Gracias por permitirme acompañarte en este nuevo capítulo de tu vida. Poder celebrar tus 23 años contigo, escuchar tu risa, abrazarte y compartir nuestros días es algo que valoro más de lo que las palabras alcanzan a explicar.',
-            'Para esta nueva vuelta al sol te deseo salud, calma, sueños cumplidos, viajes inolvidables, abrazos que reconforten y muchísimos motivos para sonreír. Y si la vida me lo permite, quiero seguir aquí a tu lado, celebrándote en cada paso y creando recuerdos nuevos contigo.',
-            '<strong>Que tus 23 años sean luminosos, felices y tan especiales como tú, mi amor. Te amo muchísimo, Corazón.</strong>'
-        ],
-        signature: 'Con todo mi amor,<br>Tu niño.'
-    }
+    // 08 · Mensaje exacto del Gran Final
+    finalMessage: [
+        'Mi niña hermosa, hoy comienza un nuevo capítulo de tu vida. No puedo prometerte que todos los días serán perfectos, pero sí quiero seguir estando presente en muchos de ellos.',
+        'Quiero verte cumplir tus sueños, acompañarte en tus aventuras, celebrar tus logros y recordarte siempre lo maravillosa que eres.',
+        'Ojalá este nuevo año te devuelva multiplicado todo lo bonito que llevas dentro.'
+    ]
 };
