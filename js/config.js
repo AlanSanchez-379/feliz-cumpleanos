@@ -87,7 +87,7 @@ window.BIRTHDAY_CONFIG = {
     ],
     sweets: [
         { label: 'Fresas con chocolate', msg: 'Fresas cubiertas de chocolate y una tarde larga para consentirte como te mereces en tus 23.' },
-        { label: 'Chocolatito Mati Mati', msg: 'Un chocolatito calientito de esos que nos recuerdan nuestros primeros planes juntos.' },
+        { label: 'Chocolatito caliente', msg: 'Un chocolatito calientito para compartir sin prisas y platicar de todo.' },
         { label: 'Postre de cumpleaños', msg: 'Hoy las calorías no cuentan: tú eliges el postre, la nieve o el cafecito que más se te antoje.' }
     ],
     recipe: [

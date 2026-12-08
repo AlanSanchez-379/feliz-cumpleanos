@@ -8,7 +8,7 @@ Experiencia web inmersiva, narrativa y *mobile-first* creada especialmente para 
 2. **Hoy es tu día:** pastel digital de 23 años con velas que se apagan tocándolas, manteniendo presionado o soplando al micrófono del celular, seguido de cuenta regresiva / reloj en vivo de sus 23 años.
 3. **Un jardín para ti:** jardín de flores luminosas interactivas (7 razones + 2 pétalos dorados con mensajes secretos).
 4. **Nuestro universo:** álbum estilo *scrapbook* con filtro por 5 categorías, fecha, descripción, frase, *swipe*, tira de miniaturas, Lightbox pantalla completa y fragmentos estilo WhatsApp.
-5. **Tu pequeño mundo:** rincón gatuno interactivo, patines lavanda con ruedas animadas, rincón dulce (fresas, chocolate, postre), receta ilustrada para cocinar juntos y un guiño sutil a *One Piece*.
+5. **Tu pequeño mundo:** rincón gatuno interactivo, patines lavanda con ruedas animadas, rincón dulce (fresas, chocolatito caliente, postre), receta ilustrada para cocinar juntos y un guiño sutil a *One Piece*.
 6. **Una carta para ti:** carta cerrada con sello de cera que se despliega acompañada de una fotografía de ustedes y revela cada párrafo progresivamente, con espacio dedicado para la canción especial de cumpleaños.
 7. **Tres pequeñas sorpresas:** tres regalos virtuales individuales (una razón especial, un recuerdo secreto y una promesa juntos).
 8. **Un deseo para ti:** cielo nocturno interactivo con linternas flotantes, estrella fugaz al presionar «Pedir un deseo», mensaje final, linterna para su propio deseo y botón directo a WhatsApp.
