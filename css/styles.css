@@ -1269,6 +1269,32 @@ body.intro-locked .universe-viewport {
     color: var(--cream);
     animation: popUp 0.45s ease both;
 }
+.gift-open-pill {
+    font-family: var(--font-main);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--plum-ink);
+    background: linear-gradient(135deg, var(--cream), var(--gold));
+    border: none;
+    border-radius: 999px;
+    padding: 0.5rem 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(245, 208, 138, 0.25);
+    transition: transform 0.2s ease;
+}
+.gift-open-pill:hover { transform: scale(1.04); }
+.gift-slot.opened .gift-open-pill { display: none; }
+.world-note.pop { animation: popUp 0.32s ease; }
+.swipe-hint {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    opacity: 0.75;
+    margin-top: -0.5rem;
+}
 
 /* =========================================================================
    08 · EL GRAN FINAL (LINTERNAS + ESTRELLA FUGAZ + MENSAJE FINAL)
@@ -1469,34 +1495,122 @@ body.intro-locked .universe-viewport {
 .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 /* =========================================================================
-   OPTIMIZACIÓN MÓVIL (IPHONE 14 PRO) & ACCESIBILIDAD
+   OPTIMIZACIÓN MÓVIL (IPHONE 14 PRO · 393px) & ACCESIBILIDAD
    ========================================================================= */
 @media (max-width: 768px) {
     .ambient-orb { filter: none; opacity: 0.36; animation-duration: 30s; }
+    .botanical-corner { width: 92px; height: 92px; opacity: 0.36; }
+
+    .universe-viewport {
+        padding: calc(5.2rem + env(safe-area-inset-top)) 0.75rem calc(6.5rem + env(safe-area-inset-bottom));
+        align-items: flex-start;
+    }
+    body.intro-locked .universe-viewport {
+        align-items: center;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    .intro-wrap { gap: 1.15rem; }
+    .invite-envelope { width: min(275px, 82vw); height: 172px; }
+
     .glass-card {
-        background: rgba(24, 10, 44, 0.8);
+        background: rgba(24, 10, 44, 0.82);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
-        border-radius: 24px;
-        padding: 1.45rem 1.1rem;
+        border-radius: 22px;
+        padding: 1.35rem 1rem;
     }
+
+    /* Barra superior: solo la escena activa expande su nombre */
+    .story-header { width: calc(100vw - 1.2rem); }
     .rail-pill em { display: none; }
-    .rail-pill { padding: 0.44rem 0.45rem; }
-    .life-clock { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .garden-meadow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
-    .flower-btn { padding: 0.78rem 0.35rem 0.65rem; }
-    .flower-svg { width: 46px; height: 46px; }
-    .world-grid { grid-template-columns: 1fr; }
-    .gifts-trio { grid-template-columns: 1fr; }
-    #lanternCanvas { height: 260px; }
+    .rail-pill { padding: 0.46rem 0.42rem; min-height: 34px; }
+    .rail-pill.active { padding: 0.46rem 0.76rem; }
+    .rail-pill.active em { display: inline; font-size: 0.72rem; }
+
+    /* Escena 02: pastel compacto + reloj simétrico (2 arriba, 3 abajo) */
+    .cake-stage { width: min(225px, 64vw); margin-bottom: 0.8rem; }
+    .btn-hold { min-height: 52px; width: 100%; }
+    .life-clock { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.55rem; }
+    .life-clock .clock-unit:nth-child(1),
+    .life-clock .clock-unit:nth-child(2) { grid-column: span 3; padding: 0.95rem 0.4rem; }
+    .life-clock .clock-unit:nth-child(3),
+    .life-clock .clock-unit:nth-child(4),
+    .life-clock .clock-unit:nth-child(5) { grid-column: span 2; padding: 0.85rem 0.3rem; }
+    .clock-unit strong { font-size: 1.55rem; }
+
+    /* Escena 03: Jardín 3x3 compacto y legible */
+    .garden-meadow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.52rem; }
+    .flower-btn { padding: 0.72rem 0.3rem 0.62rem; border-radius: 16px; min-height: 92px; }
+    .flower-svg { width: 44px; height: 44px; }
+    .flower-label { font-size: 0.64rem; line-height: 1.22; }
+    .flower-card { padding: 1.15rem 1rem; }
+    .flower-card-title { font-size: 1.5rem; }
+
+    /* Escena 04: Filtros en una línea deslizable + Polaroid cómoda */
+    .album-filters {
+        width: 100%;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 0.15rem 0.1rem 0.45rem;
+        margin-bottom: 1rem;
+        scrollbar-width: none;
+    }
+    .album-filters::-webkit-scrollbar { display: none; }
+    .filter-pill { flex: 0 0 auto; padding: 0.52rem 0.95rem; font-size: 0.76rem; }
+    .scrapbook-frame {
+        width: 100%;
+        max-width: 345px;
+        padding: 0.78rem 0.78rem 1.1rem;
+        transform: none;
+    }
+    .scrapbook-frame.flip-right { transform: none; }
+    .scrapbook-photo-wrap { max-height: 48svh; }
+    .circle-nav-btn { width: 46px; height: 46px; }
+
+    /* Escena 05: Tu pequeño mundo táctil */
+    .world-grid { grid-template-columns: 1fr; gap: 0.9rem; }
+    .world-card { padding: 1.2rem 1rem; }
+    .cats-row { width: 100%; gap: 0.55rem; }
+    .cat-btn { flex: 1; width: auto; min-height: 78px; }
+    .sweet-btn { min-height: 40px; padding: 0.52rem 0.95rem; }
+    .onepiece-bar { align-items: flex-start; padding: 0.95rem 1rem; }
+
+    /* Escena 06: Carta cómoda de leer en cel */
+    .parchment-letter { padding: 1.35rem 1.1rem; font-size: 0.92rem; line-height: 1.76; }
+    .birthday-song-card { flex-direction: column; text-align: center; align-items: center; }
+    .birthday-song-card .btn-luxury { width: 100%; }
+
+    /* Escena 07: 3 Regalos */
+    .gifts-trio { grid-template-columns: 1fr; gap: 0.9rem; }
+
+    /* Escena 08: Gran Final visible en una pantalla + input 16px (sin zoom en Safari iOS) */
+    #lanternCanvas { height: 235px; }
+    .final-message-card { padding: 1.35rem 1.05rem; }
     .user-wish-form { flex-direction: column; }
-    .user-wish-form .btn-luxury { width: 100%; }
+    .user-wish-form input { font-size: 16px; padding: 0.85rem 1.15rem; }
+    .user-wish-form .btn-luxury { width: 100%; min-height: 46px; }
+    .finale-actions { width: 100%; }
+    .finale-actions > * { width: 100%; min-height: 46px; }
+
+    /* Navegación inferior de cada escena en una sola fila limpia */
+    .scene-nav-footer { flex-wrap: nowrap; gap: 0.55rem; margin-top: 1.5rem; padding-top: 1.1rem; }
+    .scene-nav-footer .btn-ghost { flex: 0 0 auto; padding: 0.78rem 0.95rem; font-size: 0.78rem; }
+    .scene-nav-footer .btn-luxury { flex: 1; padding: 0.85rem 1rem; font-size: 0.82rem; }
+
+    /* Dock de música optimizado para pulgar */
+    .music-dock { width: calc(100vw - 1.2rem); }
+    .music-bar { padding: 0.48rem 0.62rem; gap: 0.52rem; }
     .bar-sub { display: none; }
-    .scene-nav-footer { justify-content: center; }
-    .scene-nav-footer button { flex: 1 1 44%; }
+    .playlist-list { -webkit-overflow-scrolling: touch; }
+    .playlist-item { padding: 0.76rem 0.85rem; }
+
+    /* Lightbox flechas abajo para el pulgar */
     .lightbox-nav { top: auto; bottom: calc(22px + env(safe-area-inset-bottom)); transform: none; }
-    .lightbox-nav.prev { left: 26%; }
-    .lightbox-nav.next { right: 26%; }
+    .lightbox-prev, .lightbox-nav.prev { left: 24%; }
+    .lightbox-next, .lightbox-nav.next { right: 24%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

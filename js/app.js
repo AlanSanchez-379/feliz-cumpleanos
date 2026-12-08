@@ -568,6 +568,9 @@
                 card.classList.remove('pop');
                 void card.offsetWidth;
                 card.classList.add('pop');
+                if (window.innerWidth < 768) {
+                    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
                 if (fl.secret) burstSparks(0.55, 28);
             });
         });
@@ -736,7 +739,9 @@
                 btn.addEventListener('click', () => {
                     const idx = Number(btn.dataset.catIdx);
                     catsRow.querySelectorAll('.cat-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
-                    document.getElementById('catNote').textContent = CFG.cats[idx].msg;
+                    const note = document.getElementById('catNote');
+                    note.textContent = CFG.cats[idx].msg;
+                    note.classList.remove('pop'); void note.offsetWidth; note.classList.add('pop');
                 });
             });
         }
@@ -750,7 +755,9 @@
                 btn.addEventListener('click', () => {
                     const idx = Number(btn.dataset.sweetIdx);
                     sweetsRow.querySelectorAll('.sweet-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
-                    document.getElementById('sweetNote').textContent = CFG.sweets[idx].msg;
+                    const note = document.getElementById('sweetNote');
+                    note.textContent = CFG.sweets[idx].msg;
+                    note.classList.remove('pop'); void note.offsetWidth; note.classList.add('pop');
                 });
             });
         }
@@ -868,6 +875,7 @@
                 </button>
                 <h3 class="gift-slot-title">${s.title}</h3>
                 <p class="gift-slot-hint" id="giftHint-${i}">${s.hint}</p>
+                <button class="gift-open-pill" type="button" onclick="openSurprise(${i})">Abrir regalo</button>
                 <p class="gift-slot-msg" id="giftMsg-${i}" hidden>${s.body}</p>
             </div>
         `).join('');
@@ -1053,7 +1061,9 @@
         setTimeout(launchShootingStar, 450);
         burstSparks(0.45, 70);
         document.getElementById('wishTriggerWrap').hidden = true;
-        document.getElementById('finalMessageCard').hidden = false;
+        const card = document.getElementById('finalMessageCard');
+        card.hidden = false;
+        setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 260);
         showToast('Tu deseo ya cruzó el cielo en una estrella fugaz.');
     };
 
