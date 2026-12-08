@@ -601,7 +601,6 @@
             document.getElementById('scrapbookImg').src = encodeURI(item.src);
             document.getElementById('scrapbookImg').alt = item.desc;
             document.getElementById('scrapbookCat').textContent = item.category;
-            document.getElementById('scrapbookDate').textContent = item.date;
             document.getElementById('scrapbookDesc').textContent = item.desc;
             document.getElementById('scrapbookQuote').textContent = `«${item.quote}»`;
             document.getElementById('scrapbookCounter').textContent = `${String(albumIdx + 1).padStart(2, '0')} / ${String(filteredAlbum.length).padStart(2, '0')}`;

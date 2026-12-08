@@ -59,20 +59,20 @@ window.BIRTHDAY_CONFIG = {
         'Lo cotidiano contigo'
     ],
     album: [
-        { src: 'assets/img/recuerdo-01.jpeg', category: 'Nuestros comienzos', date: 'Mayo – Junio 2026', desc: 'El principio de esta etapa juntos', quote: 'Donde la paciencia y la distancia se convirtieron en abrazos reales.' },
-        { src: 'assets/img/recuerdo-02.jpeg', category: 'Lo cotidiano contigo', date: 'Junio 2026', desc: 'Coincidir en un día normal', quote: 'Contigo hasta las tardes sencillas terminan siendo mis favoritas.' },
-        { src: 'assets/img/recuerdo-03.jpeg', category: 'Mis fotos favoritas', date: 'Verano 2026', desc: 'Esa sonrisa que guardo siempre', quote: 'Una de las razones por las que hoy celebro tanto tus 23 años.' },
-        { src: 'assets/img/recuerdo-04.jpeg', category: 'Nuestras aventuras', date: 'Julio 2026', desc: 'Saliendo a explorar juntos', quote: 'Cada salida contigo suma un recuerdo que no cambiaría por nada.' },
-        { src: 'assets/img/recuerdo-05.jpeg', category: 'Mis fotos favoritas', date: 'Agosto 2026', desc: 'Cerquita de ti', quote: 'Mi lugar seguro siempre termina estando justo a tu lado.' },
-        { src: 'assets/img/recuerdo-06.jpeg', category: 'Momentos random', date: 'Agosto 2026', desc: 'Risas espontáneas sin filtro', quote: 'Amo que contigo siempre haya una ocurrencia nueva para reírnos.' },
-        { src: 'assets/img/recuerdo-07.jpeg', category: 'Nuestras aventuras', date: 'Septiembre 2026', desc: 'Más experiencias, más nosotros', quote: 'Construyendo nuestra propia colección de historias y fotografías.' },
-        { src: 'assets/img/recuerdo-08.jpeg', category: 'Mis fotos favoritas', date: 'Septiembre 2026', desc: 'Tu luz propia', quote: 'Me encanta cómo haces que cualquier momento se sienta más cálido.' },
-        { src: 'assets/img/recuerdo-09.jpeg', category: 'Nuestras aventuras', date: 'Octubre 2026', desc: 'Planes y disfraces', quote: 'Desde imaginar viajes hasta disfrutar cada plan que armamos juntos.' },
-        { src: 'assets/img/recuerdo-10.jpeg', category: 'Lo cotidiano contigo', date: 'Octubre 2026', desc: 'Tardes tranquilas', quote: 'Pláticas largas, antojos y esa calma bonita de estar contigo.' },
-        { src: 'assets/img/recuerdo-11.jpeg', category: 'Momentos random', date: 'Noviembre 2026', desc: 'Complicidad de la nuestra', quote: 'Las bromas y pequeños momentos que solo tú y yo entendemos.' },
-        { src: 'assets/img/recuerdo-12.jpeg', category: 'Nuestros comienzos', date: 'Noviembre 2026', desc: 'Seis meses eligiéndonos', quote: 'Siempre del mismo lado, aprendiendo y cuidándonos el corazón.' },
-        { src: 'assets/img/recuerdo-13.jpeg', category: 'Lo cotidiano contigo', date: 'Noviembre 2026', desc: 'Pequeños detalles que se quedan', quote: 'Lo más sencillo contigo siempre merece una fotografía.' },
-        { src: 'assets/img/recuerdo-14.jpeg', category: 'Mis fotos favoritas', date: '8 de diciembre 2026', desc: 'Celebrando tus 23 años', quote: 'Y apenas vamos por el principio de todas las fotos que nos faltan.' }
+        { src: 'assets/img/recuerdo-01.jpeg', category: 'Nuestros comienzos', desc: 'El principio de esta etapa juntos', quote: 'Donde la paciencia y la distancia se convirtieron en abrazos reales.' },
+        { src: 'assets/img/recuerdo-02.jpeg', category: 'Lo cotidiano contigo', desc: 'Coincidir en un día normal', quote: 'Contigo hasta las tardes sencillas terminan siendo mis favoritas.' },
+        { src: 'assets/img/recuerdo-03.jpeg', category: 'Mis fotos favoritas', desc: 'Esa sonrisa que guardo siempre', quote: 'Una de las razones por las que hoy celebro tanto tus 23 años.' },
+        { src: 'assets/img/recuerdo-04.jpeg', category: 'Nuestras aventuras', desc: 'Saliendo a explorar juntos', quote: 'Cada salida contigo suma un recuerdo que no cambiaría por nada.' },
+        { src: 'assets/img/recuerdo-05.jpeg', category: 'Mis fotos favoritas', desc: 'Cerquita de ti', quote: 'Mi lugar seguro siempre termina estando justo a tu lado.' },
+        { src: 'assets/img/recuerdo-06.jpeg', category: 'Momentos random', desc: 'Risas espontáneas sin filtro', quote: 'Amo que contigo siempre haya una ocurrencia nueva para reírnos.' },
+        { src: 'assets/img/recuerdo-07.jpeg', category: 'Nuestras aventuras', desc: 'Más experiencias, más nosotros', quote: 'Construyendo nuestra propia colección de historias y fotografías.' },
+        { src: 'assets/img/recuerdo-08.jpeg', category: 'Mis fotos favoritas', desc: 'Tu luz propia', quote: 'Me encanta cómo haces que cualquier momento se sienta más cálido.' },
+        { src: 'assets/img/recuerdo-09.jpeg', category: 'Nuestras aventuras', desc: 'Planes y disfraces', quote: 'Desde imaginar viajes hasta disfrutar cada plan que armamos juntos.' },
+        { src: 'assets/img/recuerdo-10.jpeg', category: 'Lo cotidiano contigo', desc: 'Tardes tranquilas', quote: 'Pláticas largas, antojos y esa calma bonita de estar contigo.' },
+        { src: 'assets/img/recuerdo-11.jpeg', category: 'Momentos random', desc: 'Complicidad de la nuestra', quote: 'Las bromas y pequeños momentos que solo tú y yo entendemos.' },
+        { src: 'assets/img/recuerdo-12.jpeg', category: 'Nuestros comienzos', desc: 'Seis meses eligiéndonos', quote: 'Siempre del mismo lado, aprendiendo y cuidándonos el corazón.' },
+        { src: 'assets/img/recuerdo-13.jpeg', category: 'Lo cotidiano contigo', desc: 'Pequeños detalles que se quedan', quote: 'Lo más sencillo contigo siempre merece una fotografía.' },
+        { src: 'assets/img/recuerdo-14.jpeg', category: 'Mis fotos favoritas', desc: 'Celebrando tus 23 años', quote: 'Y apenas vamos por el principio de todas las fotos que nos faltan.' }
     ],
 
     // Fragmentos estilo WhatsApp (edita aquí con frases reales de su chat si quieres)
