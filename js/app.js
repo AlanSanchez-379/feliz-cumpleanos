@@ -716,12 +716,12 @@
     function buildCatSvg(color) {
         return `
             <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <path d="M16 26 L14 12 L26 20 C29 19 35 19 38 20 L50 12 L48 26 C52 31 53 38 50 45 C46 52 39 55 32 55 C25 55 18 52 14 45 C11 38 12 31 16 26 Z" fill="${color}" fill-opacity="0.28" stroke="${color}" stroke-width="1.8" stroke-linejoin="round"/>
-                <circle cx="25" cy="35" r="2.2" fill="#FFF8E7"/>
-                <circle cx="39" cy="35" r="2.2" fill="#FFF8E7"/>
-                <path d="M29 41 Q32 44 35 41" stroke="#FFF8E7" stroke-width="1.6" stroke-linecap="round"/>
-                <line x1="12" y1="38" x2="20" y2="39" stroke="${color}" stroke-width="1.2" opacity="0.8"/>
-                <line x1="44" y1="39" x2="52" y2="38" stroke="${color}" stroke-width="1.2" opacity="0.8"/>
+                <path d="M16 26 L14 12 L26 20 C29 19 35 19 38 20 L50 12 L48 26 C52 31 53 38 50 45 C46 52 39 55 32 55 C25 55 18 52 14 45 C11 38 12 31 16 26 Z" fill="${color}" fill-opacity="0.34" stroke="#8B5CF6" stroke-width="1.6" stroke-linejoin="round"/>
+                <circle cx="25" cy="35" r="2.2" fill="#3B1A63"/>
+                <circle cx="39" cy="35" r="2.2" fill="#3B1A63"/>
+                <path d="M29 41 Q32 44 35 41" stroke="#3B1A63" stroke-width="1.6" stroke-linecap="round"/>
+                <line x1="12" y1="38" x2="20" y2="39" stroke="#B8862E" stroke-width="1.2" opacity="0.85"/>
+                <line x1="44" y1="39" x2="52" y2="38" stroke="#B8862E" stroke-width="1.2" opacity="0.85"/>
             </svg>
         `;
     }
@@ -852,13 +852,13 @@
                 <g class="mini-gift-lid">
                     <path d="M60 36 C46 18 34 32 47 40 C52 43 57 40 60 36 Z" fill="${accent}"/>
                     <path d="M60 36 C74 18 86 32 73 40 C68 43 63 40 60 36 Z" fill="${accent}"/>
-                    <circle cx="60" cy="37" r="4.5" fill="#FFF8E7"/>
-                    <rect x="20" y="40" width="80" height="17" rx="5" fill="#3B1966" stroke="${accent}" stroke-opacity="0.7" stroke-width="1.3"/>
+                    <circle cx="60" cy="37" r="4.5" fill="#FFFDF9"/>
+                    <rect x="20" y="40" width="80" height="17" rx="5" fill="#F8F2FF" stroke="#C99B4B" stroke-opacity="0.65" stroke-width="1.3"/>
                     <rect x="53" y="40" width="14" height="17" fill="${accent}"/>
                 </g>
-                <rect x="26" y="57" width="68" height="48" rx="7" fill="#250D42" stroke="#DC95FF" stroke-opacity="0.4" stroke-width="1.2"/>
+                <rect x="26" y="57" width="68" height="48" rx="7" fill="#FFFFFF" stroke="#C084FC" stroke-opacity="0.5" stroke-width="1.3"/>
                 <rect x="53" y="57" width="14" height="48" fill="${accent}"/>
-                <rect x="26" y="76" width="68" height="9" fill="${accent}" fill-opacity="0.82"/>
+                <rect x="26" y="76" width="68" height="9" fill="${accent}" fill-opacity="0.78"/>
             </svg>
         `;
     }
